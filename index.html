@@ -1277,7 +1277,7 @@ html body.insess .evsnow,html body.insess .evemb,html body.insess .evfw,html bod
 .ad{aspect-ratio:1;display:grid;place-items:center;border:1px solid #2a3a33;background:#0d1412;font-size:12px;color:#5d6b64}
 .ad.open{border-color:#d4b25a;background:radial-gradient(circle,rgba(240,214,138,.22),transparent 70%),#10201a}
 .ad.open svg{width:80%;height:80%}
-.ad.today{border-color:#7fd1a0;color:#e8f4ff;box-shadow:0 0 10px rgba(127,209,160,.45);animation:pkGlow 2s ease-in-out infinite}
+.ad.now{border-color:#7fd1a0;color:#e8f4ff;box-shadow:0 0 10px rgba(127,209,160,.45);animation:pkGlow 2s ease-in-out infinite}
 .ad.miss{opacity:.4}
 .goalc{border-color:#5a4a20;background:linear-gradient(180deg,rgba(224,194,122,.12),transparent 70%),var(--panel)}
 .goalc .chips{margin-top:10px}
@@ -6115,7 +6115,7 @@ function adventCard(){
   if (!sideOn(ADVENT)) return "";
   const p = me(), got = adventDays(p), today = new Date().getDate();
   return `<div class="advent"><div class="adh"><span class="ai">${GIFT_ICO}</span><div><b>Adventní kalendář</b><span>Trénink nebo aktivita 30+ min otevře okénko dne · +${ADVENT_XP} XP · 12 okének = Betlémská hvězda</span></div><span class="ac num">${got.size}<small>/24</small></span></div>
-    <div class="adg">${Array.from({length:24}, (_, i) => { const d = i + 1, o = got.has(d), past = d < today, cur = d === today; return `<span class="ad ${o ? "open" : past ? "miss" : cur ? "today" : ""}">${o ? `<svg viewBox="0 0 48 44">${GIFT_ICO.replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "")}</svg>` : `<b class="num">${d}</b>`}</span>`; }).join("")}</div></div>`;
+    <div class="adg">${Array.from({length:24}, (_, i) => { const d = i + 1, o = got.has(d), past = d < today, cur = d === today; return `<span class="ad ${o ? "open" : past ? "miss" : cur ? "now" : ""}">${o ? `<svg viewBox="0 0 48 44">${GIFT_ICO.replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "")}</svg>` : `<b class="num">${d}</b>`}</span>`; }).join("")}</div></div>`;
 }
 
 /* ---- new year's resolution: pick a number of gym workouts for January ---- */
