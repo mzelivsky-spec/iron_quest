@@ -1276,7 +1276,14 @@ html body.insess .evsnow,html body.insess .evemb,html body.insess .evfw,html bod
 .adg{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:10px}
 .ad{aspect-ratio:1;display:grid;place-items:center;border:1px solid #2a3a33;background:#0d1412;font-size:12px;color:#5d6b64}
 .ad.open{border-color:#d4b25a;background:radial-gradient(circle,rgba(240,214,138,.22),transparent 70%),#10201a}
-.ad.open svg{width:80%;height:80%}
+.ad.open svg{width:70%;height:70%}
+.ad{padding:0;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ad:active{transform:scale(.94)}
+.ad.wrap{border-color:#7fd1a0;background:radial-gradient(circle,rgba(127,209,160,.28),transparent 70%),#10201a;box-shadow:0 0 10px rgba(127,209,160,.4)}
+.ad.wrap svg{width:80%;height:80%;animation:cwob 2.2s ease-in-out infinite;transform-origin:50% 90%}
+.adh .adwait{display:block;font-style:normal;font-size:11.5px;color:#7fd1a0;font-weight:600}
+.chestin .advq{margin:10px 18px 0;font-size:14px;line-height:1.45;color:#e8dcc0;font-style:italic}
+@media (prefers-reduced-motion:reduce){.ad.wrap svg{animation:none}}
 .ad.now{border-color:#7fd1a0;color:#e8f4ff;box-shadow:0 0 10px rgba(127,209,160,.45);animation:pkGlow 2s ease-in-out infinite}
 .ad.miss{opacity:.4}
 .goalc{border-color:#5a4a20;background:linear-gradient(180deg,rgba(224,194,122,.12),transparent 70%),var(--panel)}
@@ -5087,7 +5094,7 @@ const badgeLabel = k => k.startsWith("S|") ? k.slice(2) + " (tajný)" : k.split(
 
 /* ================= persistence ================= */
 function saveLocal(){ if (S.mode === "local") lsSet("iq.local", S.players); bump(); }
-function playerBody(p){ return {nick:p.nick||"Hráč", ...(p.crest ? {crest:p.crest} : {}), ...(p.nickSet ? {nickSet:true} : {}), custom:p.custom||[], created:p.created||Date.now(), plan:p.plan||null, notes:p.notes||{}, bw:(p.bw||[]).slice(-365), ...(p.h ? {h:p.h} : {}), ...(p.sex ? {sex:p.sex} : {}), ...(p.title ? {title:p.title} : {}), ...(p.wear ? {wear:p.wear} : {}), ...(p.goal ? {goal:p.goal} : {}), ...(p.chests?.length ? {chests:p.chests.slice(-400)} : {}), ...(p.live ? {live:p.live} : {}), ...(p.draft ? {draft:p.draft} : {}), ...(p.ui ? {ui:p.ui} : {}), ...(p.guilds ? {guild:p.guild || null, guilds:p.guilds, ghist:p.ghist || []} : {}), ...(p.joinedAt ? {joinedAt:p.joinedAt} : {}), ...(p.joinCode ? {joinCode:p.joinCode} : {}), ...(p.bwGoal ? {bwGoal:p.bwGoal} : {})}; }
+function playerBody(p){ return {nick:p.nick||"Hráč", ...(p.crest ? {crest:p.crest} : {}), ...(p.nickSet ? {nickSet:true} : {}), custom:p.custom||[], created:p.created||Date.now(), plan:p.plan||null, notes:p.notes||{}, bw:(p.bw||[]).slice(-365), ...(p.h ? {h:p.h} : {}), ...(p.sex ? {sex:p.sex} : {}), ...(p.title ? {title:p.title} : {}), ...(p.wear ? {wear:p.wear} : {}), ...(p.goal ? {goal:p.goal} : {}), ...(p.chests?.length ? {chests:p.chests.slice(-400)} : {}), ...(p.live ? {live:p.live} : {}), ...(p.draft ? {draft:p.draft} : {}), ...(p.ui ? {ui:p.ui} : {}), ...(p.guilds ? {guild:p.guild || null, guilds:p.guilds, ghist:p.ghist || []} : {}), ...(p.joinedAt ? {joinedAt:p.joinedAt} : {}), ...(p.joinCode ? {joinCode:p.joinCode} : {}), ...(p.bwGoal ? {bwGoal:p.bwGoal} : {}), ...(p.adv ? {adv:p.adv} : {})}; }
 async function writePlayer(patch){
   const p = S.players[S.uid]; Object.assign(p, patch); bump();
   if (S.mode === "local"){ saveLocal(); return true; }
@@ -6111,11 +6118,70 @@ const themeEv = () => evNow() || raidThemeNow() || (sideOn(ADVENT) ? ADVENT : nu
 /* ---- advent calendar: a day opens with a gym workout or 30+ minutes of activity ---- */
 const adventDays = p => { const days = new Set(); for (const w of p?.workouts || []){ if (w.date < ADVENT.from || w.date >= ADVENT.to) continue; if (isAct(w) && wMins(w) < 30) continue; days.add(new Date(w.date).getDate()); } return days; };
 const ADVENT_XP = 15;
+const ADV_Y = 2026;
+const advUnw = p => new Set(p?.adv?.y === ADV_Y ? p.adv.d || [] : []);
+const advWaiting = p => { const u = advUnw(p); return [...adventDays(p)].filter(d => !u.has(d)).sort((a, b) => a - b); };
+const STAR_ICO = '<svg viewBox="0 0 48 44" aria-hidden="true"><path d="M24 3l5.6 13.4L44 17.6 33 27l3.4 14.2L24 33.6 11.6 41.2 15 27 4 17.6l14.4-1.2z" fill="#f0d68a" stroke="#8a6a1e" stroke-width="1.6" stroke-linejoin="round"/><path d="M24 11l2.8 7 7.4.6-5.6 4.8 1.8 7.2L24 26.8" fill="#fff4c8" opacity=".55"/></svg>';
+const ADV_LINES = [
+  "Každá cesta začíná prvním krokem. Ten tvůj vedl do posilovny.",
+  "Ocel nelže. Buď ji zvedneš, nebo ne.",
+  "Zima venku, oheň ve svalech.",
+  "Bolest je jen zpráva. Přečti ji a pokračuj.",
+  "Kdo dnes vynechá, zítra dohání. Ty nedoháníš.",
+  "Meč se kuje úderem za úderem. Ty taky.",
+  "Ani nejdelší noc nevydrží věčně. Tvoje série jo.",
+  "Žoldák nečeká na motivaci. Žoldák jde.",
+  "Činka je těžká jen do chvíle, než ji zvedneš.",
+  "Tma venku není výmluva. Je to kulisa.",
+  "Každé opakování je zářez na štítu.",
+  "Půlka adventu se blíží. Hvězda už tě vidí.",
+  "Silní nejsou ti, co nepadnou. Silní vstávají.",
+  "Dnešní pot je zítřejší brnění.",
+  "Gilda je tak silná, jak silný je její nejlínější člen. Nebuď ten člen.",
+  "Svaly rostou v klidu, charakter v boji.",
+  "Ještě jedna série. Vždycky ještě jedna.",
+  "Ani Krampus tě dnes nedohnal.",
+  "Disciplína je tichá. Výsledky jsou hlasité.",
+  "Kovář netluče do železa, protože musí. Tluče, protože chce meč.",
+  "Sníh pod nohama, železo v rukou.",
+  "Zbývá pár okének. Nepovol teď.",
+  "Kdo dojde až sem, ten dojde kamkoli.",
+  "Štědrý den. Dárek sis odpracoval sám. Šťastné a silné Vánoce!"
+];
 function adventCard(){
   if (!sideOn(ADVENT)) return "";
+  const p = me(), got = adventDays(p), unw = advUnw(p), wait = advWaiting(p).length, today = new Date().getDate();
+  return `<div class="advent"><div class="adh"><span class="ai">${GIFT_ICO}</span><div><b>Adventní kalendář</b><span>${wait ? `<em class="adwait">${wait} ${plural(wait, "dárek čeká", "dárky čekají", "dárků čeká")} na rozbalení · ťukni</em>` : `Trénink nebo aktivita 30+ min otevře okénko dne · +${ADVENT_XP} XP · 12 okének = Betlémská hvězda`}</span></div><span class="ac num">${got.size}<small>/24</small></span></div>
+    <div class="adg">${Array.from({length:24}, (_, i) => { const d = i + 1, o = got.has(d), u = o && unw.has(d), past = d < today, cur = d === today;
+      const cls = u ? "open" : o ? "wrap" : past ? "miss" : cur ? "now" : "";
+      const ico = u ? STAR_ICO : o ? `<svg viewBox="0 0 48 44">${GIFT_ICO.replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "")}</svg>` : `<b class="num">${d}</b>`;
+      return `<button class="ad ${cls}" data-act="advday" data-id="${d}" aria-label="Okénko ${d}">${ico}</button>`; }).join("")}</div></div>`;
+}
+function advTap(d){
   const p = me(), got = adventDays(p), today = new Date().getDate();
-  return `<div class="advent"><div class="adh"><span class="ai">${GIFT_ICO}</span><div><b>Adventní kalendář</b><span>Trénink nebo aktivita 30+ min otevře okénko dne · +${ADVENT_XP} XP · 12 okének = Betlémská hvězda</span></div><span class="ac num">${got.size}<small>/24</small></span></div>
-    <div class="adg">${Array.from({length:24}, (_, i) => { const d = i + 1, o = got.has(d), past = d < today, cur = d === today; return `<span class="ad ${o ? "open" : past ? "miss" : cur ? "now" : ""}">${o ? `<svg viewBox="0 0 48 44">${GIFT_ICO.replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "")}</svg>` : `<b class="num">${d}</b>`}</span>`; }).join("")}</div></div>`;
+  if (got.has(d)){ S.sheet = {type:"advent", d, stage: advUnw(p).has(d) ? "open" : null}; render(); return; }
+  if (d > today) return toast(`Okénko ${d} se otevře ${d}. 12. po tréninku nebo aktivitě 30+ min.`);
+  if (d === today) return toast("Dnešní okénko otevře trénink nebo aktivita 30+ min.");
+  toast(`Okénko ${d} propadlo, ten den nebyl trénink.`);
+}
+function adventSheet(sh){
+  const p = me(), d = sh.d, open = sh.stage === "open", rest = advWaiting(p).filter(x => x !== d);
+  return `<div class="scrim forge"><div class="forge-in chestin ${sh.stage || "closed"}" style="--rc:#f0d68a">
+    <div class="lb2">Adventní kalendář · okénko ${d}</div>
+    <p class="csrc">${d}. prosince</p>
+    <button class="cstage" data-act="${open ? "noop" : "advopen"}" aria-label="Rozbalit dárek"><i class="rays"></i><svg class="chest big" viewBox="0 0 120 104" aria-hidden="true">${CHEST_SHAPE.gift(false)}</svg>${open ? Array.from({length:10}, (_, i) => `<i class="spk" style="--a:${i*36}deg;--d:${(i%3)*.06}s"></i>`).join("") : ""}</button>
+    ${open ? `<div class="crw"><em>Dárek dne</em><b class="num">+${ADVENT_XP} XP</b><p class="advq">„${esc(ADV_LINES[d - 1])}“</p></div>
+      ${rest.length ? `<button class="btn btn-fire" data-act="advday" data-id="${rest[0]}">Další dárek (${rest.length})</button><button class="linkbtn" data-act="close">Zavřít</button>` : `<button class="btn btn-fire" data-act="close">Paráda</button>`}`
+    : `<p class="chint">${sh.stage === "shake" ? "Rozbaluje se…" : "Ťukni na dárek"}</p><button class="linkbtn" data-act="close">Později</button>`}
+  </div></div>`;
+}
+async function advOpen(){
+  const sh = S.sheet; if (!sh || sh.type !== "advent" || sh.stage) return;
+  sh.stage = "shake"; render();
+  await new Promise(r => setTimeout(r, 900));
+  const p = me(), u = advUnw(p); u.add(sh.d); const adv = {y:ADV_Y, d:[...u].sort((a, b) => a - b)};
+  if (S.demo || S.readOnly){ p.adv = adv; bump(); } else await writePlayer({adv});
+  if (S.sheet === sh){ sh.stage = "open"; render(); }
 }
 
 /* ---- new year's resolution: pick a number of gym workouts for January ---- */
@@ -6387,8 +6453,12 @@ function guideSheet(sh){
 }
 
 /* ===== Co je nového: version + short release notes ===== */
-const APP_VER = 103;
+const APP_VER = 104;
 const NEWS = [
+  {v:104, d:"3. 12.", t:"Adventní dárky se rozbalují", items:[
+    ["Rozbal si dárek", "Okénko adventního kalendáře, které otevřeš tréninkem, teď čeká jako zabalený dárek. Ťukni na něj a rozbal ho."],
+    ["Hláška dne", "V každém dárku je +15 XP a hláška na ten den. Rozbalené okénko se změní na zlatou hvězdu."],
+    ["Okénka reagují", "Ťuknutí na budoucí nebo propásnuté okénko řekne, kdy a jak se otevře."]]},
   {v:103, d:"28. 11.", t:"Síň slávy a vizitky", items:[
     ["Síň slávy", "V Aréně pod Guildy přibyl přepínač Hráči: žebříček hráčů ze všech guild."],
     ["Cizí guildy", "Po rozkliknutí guildy vidíš její členy a jejich vizitky."],
@@ -9940,6 +10010,7 @@ function sheetHTML(){
   if (sh.type === "news") return newsSheet(sh);
   if (sh.type === "loot") return lootSheet(sh);
   if (sh.type === "chest") return chestSheet(sh);
+  if (sh.type === "advent") return adventSheet(sh);
   if (sh.type === "champ") return champSheet();
   if (sh.type === "evintro") return evIntroSheet(sh);
   if (sh.type === "expick") return exPickSheet();
@@ -10428,6 +10499,8 @@ document.addEventListener("click", async e => {
     case "evgo": S.sheet = null; S.tab = "boss"; lsSet("iq.tab", "boss"); render(); window.scrollTo(0, 0); break;
     case "chest": S.sheet = {type:"chest"}; render(); break;
     case "chestopen": openChest(); break;
+    case "advday": advTap(+id); break;
+    case "advopen": advOpen(); break;
     case "chestnext": S.sheet = {type:"chest"}; render(); break;
     case "loot": S.sheet = {type:"loot", ev:id}; render(); break;
     case "lootev": if (S.sheet) S.sheet.ev = id; render(); break;
