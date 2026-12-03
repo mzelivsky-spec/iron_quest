@@ -10813,14 +10813,20 @@ const EVM_SVG = {"frost": "<svg viewBox=\"0 0 400 800\" preserveAspectRatio=\"no
 function evmOk(){ return !document.body.classList.contains("insess") && !document.hidden && !document.querySelector(".scrim") && !matchMedia("(prefers-reduced-motion: reduce)").matches; }
 function evmLayer(cls, html, ms){ const d = document.createElement("div"); d.className = "evm " + cls; d.setAttribute("aria-hidden", "true"); d.innerHTML = html; document.body.appendChild(d); setTimeout(() => d.remove(), ms); return d; }
 const evmRnd = (a, b) => a + Math.random() * (b - a);
+/* jak často: první den vpádu nebo eventu častěji, pak čím dál vzácněji, ať to neomrzí */
+function evmGap(key){
+  const now = Date.now(), r = (typeof raidList === "function" ? raidList() : []).find(x => now >= x.from && now < x.to && "ev-v" + x.id === key),
+    e = EVENTS.find(x => x.cls === key && now >= x.from && now < x.to), from = r ? r.from : e ? e.from : now, days = (now - from) / 864e5;
+  return days < 1 ? evmRnd(40000, 70000) : days < 3 ? evmRnd(80000, 140000) : evmRnd(180000, 300000);
+}
 function evmTick(){
-  clearTimeout(evmTick.t); evmTick.t = setTimeout(evmTick, evmRnd(14000, 26000));
   const cl = document.documentElement.classList, key = Object.keys(EVM).find(k => cl.contains(k));
+  clearTimeout(evmTick.t); evmTick.t = setTimeout(evmTick, key ? evmGap(key) : 60000);
   if (!key || !evmOk()) return;
   const L = EVM[key]; let i; do { i = Math.floor(Math.random() * L.length); } while (L.length > 1 && i === evmTick.last); evmTick.last = i;
   try { L[i](); } catch(e){ console.warn(e); }
 }
-setTimeout(evmTick, 9000);
+setTimeout(evmTick, 30000);
 /* zimní kousky */
 const wmBlizzard = () => evmLayer("wm-bliz", Array.from({length:90}, () => `<i style="left:${evmRnd(-40, 100).toFixed(1)}%;top:${evmRnd(-10, 100).toFixed(1)}%;--s:${evmRnd(2.5, 7).toFixed(1)}px;--d:${evmRnd(.9, 1.8).toFixed(2)}s;--dl:${evmRnd(0, .9).toFixed(2)}s;--o:${evmRnd(.5, 1).toFixed(2)}"></i>`).join(""), 3000);
 const wmFrost = () => { evmLayer("wm-frost", EVM_SVG.frost, 6200); try { navigator.vibrate?.(12); } catch {} };
