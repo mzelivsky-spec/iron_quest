@@ -3028,6 +3028,7 @@ html .hero .hwrap.sk.sk-p-kitsune .chan .tip{display:none}
 .gdbtn:active{border-color:var(--brass);color:#fff}
 @media (pointer:coarse){.fs-ok .fsbtn{right:36px}}
 .tabcap .gdq{display:inline-grid;place-items:center;width:17px;height:17px;margin-left:4px;vertical-align:1px;border-radius:50%;border:1px solid var(--line2);color:var(--brass2);font-size:10.5px;font-weight:700;line-height:1;background:none;padding:0}
+.gdsheet .gdcred{margin:12px 0 0;font-size:10.5px;color:var(--muted);opacity:.6;text-align:center}
 .gdsheet .gdint{font-size:12.5px;color:var(--muted);margin:-2px 0 12px}
 .gdl{display:grid;gap:6px}
 .gdi{border:1px solid var(--line);background:var(--panel2)}
@@ -4477,6 +4478,30 @@ html.ev-vglitch body.insess .brand .iq-word,html.ev-vglitch body.insess .sp-word
 @media (prefers-reduced-motion: reduce){.advin *,.xmin *{animation-duration:.01s!important;animation-delay:0s!important}}
 /*/WINTER-CSS*/
 /*/GLITCH-CSS*/
+/*HOW-CSS*/
+.exfig.hashow{padding-right:6px}
+.exfig .exfig-b svg{width:36px}
+.howbtn{margin-left:auto;flex:none;display:flex;align-items:center;gap:5px;padding:7px 10px;background:none;border:1px solid var(--line2);color:var(--brass2);font:500 13px/1 var(--f-body,inherit);border-radius:4px}
+.howbtn svg{width:12px;height:12px;transition:transform .2s}
+.howbtn[aria-expanded="true"]{border-color:var(--brass);background:rgba(198,162,92,.08)}
+.howbtn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.howp{display:grid;grid-template-columns:44% 1fr;gap:12px;align-items:start;margin:-2px 0 12px;padding:12px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.025),transparent)}
+.howd{position:relative;aspect-ratio:1;border-radius:3px;background:radial-gradient(circle at 50% 42%,rgba(198,162,92,.12),transparent 70%)}
+.howd img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:invert(1) sepia(1) saturate(2.2) hue-rotate(-12deg) brightness(1.05);mix-blend-mode:screen}
+.howd.ph img{object-fit:cover;filter:none;mix-blend-mode:normal;border-radius:3px}
+.howd img.h2{animation:howsw 3s ease-in-out infinite}
+@keyframes howsw{0%,44%{opacity:0}50%,94%{opacity:1}100%{opacity:0}}
+.howd img:not(.h2){animation:howsw 3s ease-in-out infinite reverse}
+.howdots{position:absolute;left:50%;bottom:-2px;transform:translateX(-50%);display:flex;gap:5px}
+.howdots i{width:5px;height:5px;border-radius:50%;background:var(--brass);opacity:.3;animation:howsw 3s ease-in-out infinite reverse}
+.howdots i+i{animation-direction:normal}
+.howt{margin:0;padding-left:18px;display:grid;gap:6px;font-size:13.5px;line-height:1.42;color:var(--fg)}
+.howt li::marker{color:var(--brass);font-weight:600}
+.howv{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:6px;padding:6px 2px;color:var(--brass2);font-size:13.5px;text-decoration:none}
+.howv svg{width:16px;height:16px;padding:2px;border:1px solid currentColor;border-radius:50%}
+html body.insess .howd img,html body.insess .howdots i{animation-play-state:running!important}
+@media (prefers-reduced-motion: reduce){.howd img.h2{animation:none;opacity:0}.howd img:not(.h2){animation:none}}
+/*/HOW-CSS*/
 /*/ULTRA-CSS*/
 </style>
 
@@ -6700,7 +6725,7 @@ const GI = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 const PUSH_T_BELL0 = '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>';
 const GUIDE = [
   ["trenink","Trénink a XP",'<path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/>', () => `<p>Na úvodní stránce vyber partie a dej <b>Do boje</b>. Ke každému cviku zapisuj série. Váhu a opakování ti appka předvyplní podle minula.</p>
-    <ul><li>Každá série dává XP podle váhy a opakování, osobák dá víc.</li><li>Za dokončený trénink <b>+30 XP</b>. Navíc +20 za 15+ sérií, +10 za hodinu a víc, +15 o víkendu.</li><li>Za XP stoupáš na levely a hodnosti. Liga (od železné až po legendární) se počítá z XP za tento týden.</li><li>Omylem spuštěný trénink zrušíš tlačítkem <b>Zahodit trénink</b> dole.</li></ul>`],
+    <ul><li>Každá série dává XP podle váhy a opakování, osobák dá víc.</li><li>Nevíš, jak cvik dělat? Ťukni u něj na <b>Jak na to</b>: obrázek, rady a video.</li><li>Za dokončený trénink <b>+30 XP</b>. Navíc +20 za 15+ sérií, +10 za hodinu a víc, +15 o víkendu.</li><li>Za XP stoupáš na levely a hodnosti. Liga (od železné až po legendární) se počítá z XP za tento týden.</li><li>Omylem spuštěný trénink zrušíš tlačítkem <b>Zahodit trénink</b> dole.</li></ul>`],
   ["boss","Boss týdne",'<path d="M12 3l3 5 5 1-4 4 1 6-5-3-5 3 1-6-4-4 5-1z"/>', () => `<p>Každý týden přijde boss a celá parta ho mlátí společně. Rány dává každá série.</p>
     <ul><li>Na <b>slabinu</b> bosse (třeba nohy) dáváš víc ran.</li><li>Když padne, každý, kdo bojoval, dostane XP a truhlu. Kdo dá <b>smrtící úder</b>, bere zlatou truhlu.</li><li>Po bossovi chodí <b>přisluhovači</b>. Kdo ho dorazí, má malou truhlu.</li><li>Když boss do neděle nepadne, uteče a příště má víc života.</li></ul>`],
   ["truhly","Truhly a kořist",'<path d="M4 10h16v10H4zM4 10l2-5h12l2 5M12 10v10M10 14h4"/>', () => `<p>Truhly čekají na úvodní stránce. V každé jsou XP a <b>kousek sady</b> (jmenovka, rám nebo ozdoba erbu).</p>
@@ -6723,12 +6748,17 @@ function guideSheet(sh){
   return `<div class="scrim"><div class="sheet gdsheet"><div class="sheethead"><h3>Průvodce</h3><button class="x" data-act="close" aria-label="Zavřít">×</button></div>
     <p class="gdint">Ťukni na téma. Všechno se dá kdykoli znovu najít pod <b>?</b> nahoře.</p>
     <div class="gdl">${GUIDE.map(([id, t, ic, body]) => `<div class="gdi ${isOpen(id) ? "open" : ""}"><button class="gdh" data-act="gdopen" data-id="${id}" aria-expanded="${isOpen(id)}"><span class="gdic">${GI(ic)}</span><b>${t}</b><i class="gdch">${isOpen(id) ? "−" : "+"}</i></button>${isOpen(id) ? `<div class="gdb">${body()}</div>` : ""}</div>`).join("")}</div>
-    <button class="btn btn-fire" data-act="close" style="margin-top:14px">Jasně, jdu makat</button></div></div>`;
+    <button class="btn btn-fire" data-act="close" style="margin-top:14px">Jasně, jdu makat</button>
+    <p class="gdcred">Kresby cviků: Everkinetic (CC BY-SA 4.0). Fotky cviků: free-exercise-db.</p></div></div>`;
 }
 
 /* ===== Co je nového: version + short release notes ===== */
-const APP_VER = 104;
+const APP_VER = 105;
 const NEWS = [
+  {v:105, d:"3. 12.", t:"Jak na to", items:[
+    ["Jak na cvik", "U každého cviku je tlačítko Jak na to. Ukáže obrázek začátku a konce pohybu a pár rad, na co si dát pozor."],
+    ["Video", "Pod radami je odkaz na video. U hlavních cviků vede rovnou na ověřený návod."],
+    ["Pro nováčky", "U cviku, který jsi ještě nikdy nezapsal, je návod rovnou rozbalený."]]},
   {v:104, d:"3. 12.", t:"Adventní dárky se rozbalují", items:[
     ["Rozbal si dárek", "Okénko adventního kalendáře, které otevřeš tréninkem, teď čeká jako zabalený dárek. Ťukni na něj a rozbal ho."],
     ["Hláška dne", "V každém dárku je +15 XP a hláška na ten den. Rozbalené okénko se změní na zlatou hvězdu."],
@@ -9436,7 +9466,7 @@ function bodySVG(heat, side, full, sel, o = {}){
 }
 
 /* small figure for the logging sheet: the exercise's own muscles glow red, main mover brightest */
-function exFigure(ex, part){
+function exFigure(ex, part, how){
   const hm = heatOf(ex, part), col = r => { const v = hm[r] || 0, fg = evNow()?.fig; return v >= .95 ? (fg ? fg[0] : "#d0302a") : v >= .5 ? (fg ? fg[1] : "#8e2a25") : v > 0 ? (fg ? fg[2] : "#552421") : "#221d20"; };
   const side = which => { const parts = which === "front" ? FRONT_M : BACK_M;
     const half = parts.map(([r, d]) => `<path d="${d}" fill="${col(r)}" stroke="#0b0a0b" stroke-width="1.2" stroke-linejoin="round"/>`).join("");
@@ -9444,7 +9474,11 @@ function exFigure(ex, part){
   const ranked = Object.entries(hm).filter(([r]) => MUSC[r]).sort((a,b) => b[1]-a[1]);
   const main = ranked.filter(x => x[1] >= .95).map(x => MUSC[x[0]].toLowerCase()), help = ranked.filter(x => x[1] < .95 && x[1] >= .3).slice(0,3).map(x => MUSC[x[0]].toLowerCase());
   if (!ranked.length) return "";
-  return `<div class="exfig"><div class="exfig-b">${side("front")}${side("back")}</div><div class="exfig-t"><span class="k">Zabírá</span><b>${main.join(", ") || MUSC[ranked[0][0]].toLowerCase()}</b>${help.length ? `<span class="h">pomáhá ${help.join(", ")}</span>` : ""}</div></div>`;
+  const X = how ? EXINFO[ex] : null, open = X && (S.howOpen?.[ex] ?? !(me()?.workouts || []).some(w => workSets(w).some(x => x.ex === ex)));
+  return `<div class="exfig${X ? " hashow" : ""}"><div class="exfig-b">${side("front")}${side("back")}</div><div class="exfig-t"><span class="k">Zabírá</span><b>${main.join(", ") || MUSC[ranked[0][0]].toLowerCase()}</b>${help.length ? `<span class="h">pomáhá ${help.join(", ")}</span>` : ""}</div>${X ? `<button class="howbtn" data-act="howtgl" data-id="${esc(ex)}" aria-expanded="${!!open}">Jak na to<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>` : ""}</div>
+  ${open ? `<div class="howp">${X.k ? `<div class="howd" role="img" aria-label="${esc(ex)}: začátek a konec pohybu"><img src="ex/${X.k}-relaxation.svg" alt="" loading="lazy"><img class="h2" src="ex/${X.k}-tension.svg" alt="" loading="lazy"><span class="howdots"><i></i><i></i></span></div>` : X.img ? `<div class="howd ph"><img src="ex/${X.img}_0.webp" alt="" loading="lazy"><img class="h2" src="ex/${X.img}_1.webp" alt="" loading="lazy"><span class="howdots"><i></i><i></i></span></div>` : ""}
+    <ol class="howt">${X.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ol>
+    <a class="howv" href="${X.v ? `https://www.youtube.com/watch?v=${X.v}` : `https://www.youtube.com/results?search_query=${encodeURIComponent(ex + " správná technika")}`}" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4.5v7l6-3.5z" fill="currentColor"/></svg>Pustit video</a></div>` : ""}`;
 }
 function muscleData(p, week){
   const now = Date.now(), from = now - (week ? 7 : 30)*DAY, half = week ? 3 : 9;
@@ -10281,6 +10315,159 @@ function xmIntroSheet(e){
     </div>
   </div>`;
 }
+
+/* ---- jak na cvik: kresby začátku a konce pohybu (Everkinetic, CC BY-SA 4.0), jinak fotky (free-exercise-db, volné dílo), rady a video ---- */
+const EXINFO = {
+  "Dřep":{"k":"0122","v":"bEv6CCg2BC8","tips":["Chodidla na šířku ramen, špičky lehce ven.","Sedni dozadu a dolů, kolena jdou směrem nad špičky.","Hrudník nahoře, záda rovná, paty na zemi.","Dolů aspoň tak, aby stehna byla vodorovně. Nahoru tlač přes celé chodidlo."]},
+  "Čelní dřep":{"k":"0138","tips":["Osa leží vpředu na ramenou, lokty vysoko před tělem.","Trup drž co nejvíc svisle, sedej rovně dolů mezi paty.","Lokty nepouštěj dolů, jinak osa sjede z ramen."]},
+  "Hack dřep":{"k":"0123","tips":["Záda celou dobu opřená, chodidla na šířku ramen uprostřed plošiny.","Spouštěj se pomalu, kolena jdou ve směru špiček.","Tlač přes paty, nahoře kolena úplně nezamykej."]},
+  "Dřep na Smithově stroji":{"k":"0124","tips":["Postav se tak, aby chodidla byla kousek před osou.","Sedej dolů s rovnými zády, kolena ve směru špiček.","Nahoře osu zajisti otočením háků."]},
+  "Goblet dřep":{"img":"Goblet_Squat","tips":["Jednoručku drž svisle u hrudníku, lokty dolů.","Sedni hluboko mezi kolena, hrudník nahoře.","Lokty se můžou dole dotknout vnitřní strany kolen."]},
+  "Leg press":{"k":"0127","v":"tRV9hBDT3us","tips":["Chodidla na šířku ramen doprostřed plošiny, záda a zadek přitisknuté.","Spouštěj, dokud se zadek nezačne zvedat ze sedačky.","Tlač přes paty a nahoře kolena nezamykej."]},
+  "Rumunský mrtvý tah":{"k":"0118","v":"yjqRj72AuaE","tips":["Kolena lehce pokrčená a pevná, osa jede těsně po stehnech.","Zadek posílej dozadu, záda rovná, dokud necítíš tah v zadních stehnech.","Nahoru tlač boky dopředu a zatni hýždě."]},
+  "Rumunský mrtvý tah s jednoručkami":{"k":"0107","tips":["Jednoručky drž před stehny, kolena lehce pokrčená.","Zadek dozadu, záda rovná, jednoručky klouzají po nohách.","Dolů jen dokud udržíš rovná záda, nahoru přes hýždě."]},
+  "Mrtvý tah sumo":{"img":"Sumo_Deadlift","tips":["Široký postoj, špičky ven, úchop mezi koleny.","Kolena tlač ven, hrudník nahoru, osa u holení.","Zvedej nohama, nahoře se narovnej a zatni hýždě."]},
+  "Mrtvý tah s trap barem":{"img":"Trap_Bar_Deadlift","tips":["Stoupni si doprostřed osy, chyť rukojeti po stranách.","Záda rovná, boky níž než u klasického mrtváku.","Tlač nohama do země a postav se rovně."]},
+  "Dobré ráno":{"k":"0101","tips":["Osa na trapézech jako při dřepu, kolena lehce pokrčená.","Předkloň se v bocích s rovnými zády, zadek dozadu.","Jdi jen tak hluboko, jak udržíš rovná záda, pak se narovnej."]},
+  "Výpady":{"k":"0115","tips":["Velký krok vpřed, trup rovně.","Zadní koleno jde skoro k zemi, přední koleno nad kotník.","Odraz se přední nohou zpět do stoje."]},
+  "Výpady v chůzi":{"k":"0121","tips":["Dlouhý krok vpřed a klesni, zadní koleno skoro k zemi.","Přední nohou se vytlač a rovnou jdi dalším krokem.","Trup drž rovně, nekývej se do stran."]},
+  "Bulharský dřep":{"img":"Split_Squat_with_Dumbbells","v":"A3ctWjao8cc","tips":["Zadní nohu polož nártem na lavici, přední asi metr před ní.","Klesej svisle dolů, přední koleno nad kotník.","Tlač přes patu přední nohy."]},
+  "Výstupy na bednu":{"k":"0137","tips":["Celé chodidlo polož na bednu.","Vytlač se jen přední nohou, zadní nepomáhá.","Dolů pomalu a pod kontrolou."]},
+  "Předkopávání":{"k":"0142","tips":["Opěrku nastav tak, aby kolena byla v ose stroje.","Propni nohy nahoru a nahoře chvilku podrž.","Spouštěj pomalu, závaží nenechej dopadnout."]},
+  "Zakopávání":{"k":"0117","tips":["Lehni si tak, aby kolena byla těsně za hranou lavice.","Přitáhni paty k zadku, boky drž na lavici.","Spouštěj pomalu až do skoro propnutých nohou."]},
+  "Zakopávání vsedě":{"k":"0119","tips":["Kolena v ose stroje, stehna zajištěná opěrkou.","Stáhni paty pod sedačku co nejvíc.","Pomalu vrať, ať cítíš zadní stehna celou dobu."]},
+  "Hip thrust":{"img":"Barbell_Hip_Thrust","v":"S_uZP4UH6J0","tips":["Lopatky opři o lavici, osa leží v ohybu kyčlí (dej pod ni podložku).","Chodidla tak, aby holeně byly nahoře svisle.","Zvedni boky do roviny a nahoře pořádně zatni hýždě. Bradu drž u hrudníku."]},
+  "Hip thrust na stroji":{"img":"Barbell_Hip_Thrust","tips":["Opři lopatky, pás přes boky.","Zvedni boky do roviny s tělem, nahoře zatni hýždě.","Dolů pomalu, bez prohnutí v bedrech."]},
+  "Zanožování na stroji":{"img":"Glute_Kickback","tips":["Opři se pevně o stroj, záda rovná.","Nohu tlač dozadu a nahoru hýždí, ne prohnutím v zádech.","Nahoře podrž, pomalu vrať."]},
+  "Zanožování na kladce":{"k":"0112","tips":["Manžeta na kotníku, chyť se stroje a mírně se předkloň.","Tlač nohu dozadu hýždí, bez houpání trupem.","Nahoře podrž a pomalu vrať."]},
+  "Unožování na kladce":{"img":"Cable_Hip_Adduction","tips":["Manžeta na vnější noze, stůj bokem ke kladce.","Unož nohu do strany, trup drž rovně.","Pomalu vrať, nenech závaží spadnout."]},
+  "Abdukce na stroji":{"k":"0156","tips":["Sedni si rovně, záda opřená, kolena na opěrkách.","Roztlač kolena od sebe co nejdál.","Pomalu vrať a nenech závaží dopadnout."]},
+  "Addukce na stroji":{"k":"0157","tips":["Sedni si rovně, opěrky na vnitřní straně kolen.","Stáhni kolena k sobě a chvilku podrž.","Pomalu povol zpět."]},
+  "Výpony na lýtka":{"k":"0281","tips":["Stoupni si špičkami na vyvýšení, paty visí dolů.","Vytáhni se co nejvýš na špičky a podrž.","Pomalu spusť paty co nejníž, ať se lýtka protáhnou."]},
+  "Výpony na stroji vestoje":{"k":"0282","tips":["Ramena pod opěrkami, špičky na hraně.","Vytáhni se úplně nahoru, chvilku podrž.","Spouštěj pomalu až do protažení."]},
+  "Výpony vsedě":{"k":"0279","tips":["Kolena pod opěrkou, špičky na hraně.","Zvedni paty co nejvýš a podrž.","Pomalu dolů až do protažení."]},
+  "Výpony na leg pressu":{"k":"0273","tips":["Špičky na spodní hraně plošiny, nohy skoro propnuté.","Tlač plošinu špičkami, kolena se nehýbou.","Pomalu povol až do protažení lýtek."]},
+  "Sed u zdi":{"tips":["Záda celou plochou opřená o zeď.","Sjeď dolů, aby stehna byla vodorovně a kolena nad kotníky.","Drž, dýchej, ruce nedávej na stehna."]},
+  "Most výdrž":{"k":"0109","tips":["Lehni na záda, chodidla blízko zadku.","Zvedni boky do roviny s koleny a rameny.","Drž a hýždě nech celou dobu zatnuté."]},
+  "Dřep s vlastní vahou":{"img":"Bodyweight_Squat","tips":["Chodidla na šířku ramen, ruce před sebou.","Sedni dozadu a dolů, hrudník nahoře.","Dolů aspoň do vodorovné stehen, nahoru přes paty."]},
+  "Výpady bez zátěže":{"k":"0115","tips":["Velký krok vpřed, trup rovně.","Zadní koleno skoro k zemi, přední nad kotník.","Odraz se zpět přední nohou."]},
+  "Bulharský dřep (doma)":{"img":"Split_Squats","tips":["Zadní nohu dej na židli nebo gauč.","Klesej svisle dolů, přední koleno nad kotník.","Tlač přes patu přední nohy."]},
+  "Pistol dřep":{"img":"Kettlebell_Pistol_Squat","tips":["Stůj na jedné noze, druhou natáhni dopředu.","Pomalu sedej dolů, ruce před sebe na rovnováhu.","Začni klidně na lavici nebo s oporou."]},
+  "Most (hýždě)":{"k":"0109","tips":["Lehni na záda, chodidla blízko zadku.","Zvedni boky nahoru a zatni hýždě.","Nahoře podrž a pomalu spusť."]},
+  "Výskoky z dřepu":{"img":"Freehand_Jump_Squat","tips":["Podřep, ruce dozadu.","Výbušně vyskoč a ruce švihni nahoru.","Doskoč měkce do podřepu a hned pokračuj."]},
+  "Bench press":{"k":"0042","v":"4Y2ZdHCOXok","tips":["Lopatky stáhni k sobě a dolů, chodidla pevně na zemi.","Úchop o kousek širší než ramena.","Spouštěj pod kontrolou na spodní část hrudníku, lokty asi 45° od těla.","Vytlač nahoru a trochu k hlavě, nezvedej zadek z lavice."]},
+  "Šikmý bench press":{"k":"0043","tips":["Lavice zhruba 30°, lopatky stažené.","Osu spouštěj na horní část hrudníku.","Vytlač nahoru nad ramena."]},
+  "Negativní bench press":{"k":"0051","tips":["Zaháknout nohy, lopatky stažené.","Osu spouštěj na spodní hranu hrudníku.","Vytlač rovně nahoru, osu měj vždy pod kontrolou."]},
+  "Bench press na Smithově stroji":{"k":"0078","tips":["Lehni tak, aby osa dopadala na spodní část hrudníku.","Lopatky stažené, lokty asi 45°.","Vytlač nahoru a na konci osu zajisti háky."]},
+  "Tlaky s jednoručkami":{"k":"0055","v":"sTYWWaunX8o","tips":["Jednoručky u hrudníku, lopatky stažené.","Vytlač nahoru a lehce k sobě.","Spouštěj pomalu do protažení prsou."]},
+  "Šikmý bench s jednoručkami":{"k":"0061","tips":["Lavice 30°, jednoručky u horní části hrudníku.","Vytlač nahoru nad ramena.","Dolů pomalu, lokty mírně pod úrovní ramen."]},
+  "Tlaky na stroji":{"k":"0066","tips":["Sedačku nastav tak, aby rukojeti byly v úrovni hrudníku.","Lopatky opřené a stažené, vytlač dopředu.","Pomalu vrať, nenech závaží dopadnout."]},
+  "Šikmé tlaky na stroji":{"img":"Leverage_Incline_Chest_Press","tips":["Rukojeti v úrovni horní části hrudníku.","Vytlač nahoru a dopředu, lopatky opřené.","Pomalu vrať do protažení."]},
+  "Peck deck":{"img":"Butterfly","tips":["Lokty a předloktí na opěrkách, nebo rukojeti s mírně pokrčenými lokty.","Stáhni ruce před hrudníkem a zmáčkni prsa.","Pomalu povol do protažení."]},
+  "Rozpažování s jednoručkami":{"k":"0056","tips":["Jednoručky nad hrudníkem, lokty lehce pokrčené.","Rozpažuj do stran obloukem, dokud necítíš protažení.","Vrať stejným obloukem nahoru, jako bys objímal sud."]},
+  "Šikmé rozpažování s jednoručkami":{"k":"0062","tips":["Lavice 30°, lokty lehce pokrčené.","Rozpažuj obloukem do stran.","Vrať nahoru a nahoře zmáčkni prsa."]},
+  "Rozpažování na kladkách":{"k":"0057","tips":["Lehni mezi kladky, rukojeti nad hrudníkem.","Rozpažuj obloukem s lehce pokrčenými lokty.","Stáhni zpět a nahoře zmáčkni."]},
+  "Křížení kladek horem":{"k":"0048","tips":["Kladky nahoře, krok vpřed, mírný předklon.","Stahuj ruce obloukem dolů před tělo.","Pomalu vrať do protažení."]},
+  "Křížení kladek spodem":{"img":"Low_Cable_Crossover","tips":["Kladky dole, rukojeti v rukou, krok vpřed.","Zvedej ruce obloukem nahoru a k sobě do výšky hrudníku.","Pomalu vrať dolů."]},
+  "Pullover s jednoručkou":{"k":"0046","tips":["Lehni napříč lavicí, jednoručku drž oběma rukama nad hrudníkem.","Lehce pokrčené lokty, spouštěj za hlavu.","Vrať obloukem nad hrudník."]},
+  "Kliky na bradlech":{"k":"0054","v":"nyymAfre3s0","tips":["Opři se na bradlech, mírně se předkloň.","Spusť se, dokud nejsou ramena pod úrovní loktů.","Vytlač nahoru, nahoře lokty nezamykej."]},
+  "Kliky":{"k":"0077","v":"i9sTjhN4Z3M","tips":["Ruce o kousek širší než ramena, tělo jako prkno.","Spusť hrudník skoro k zemi, lokty asi 45° od těla.","Vytlač nahoru, zadek ani boky nepadají."]},
+  "Široké kliky":{"k":"0077","tips":["Ruce výrazně šíř než ramena.","Spouštěj hrudník k zemi, tělo rovné.","Vytlač nahoru silou prsou."]},
+  "Kliky s nohama nahoře":{"k":"0075","tips":["Nohy na lavici nebo židli, ruce na zemi.","Tělo drž rovně jako prkno.","Spouštěj hlavu a hrudník k zemi a vytlač."]},
+  "Kliky o židle":{"k":"0077","tips":["Ruce na dvou stabilních židlích, tělo rovné.","Spusť se hlouběji než na zemi.","Vytlač nahoru."]},
+  "Zdvih s velkou činkou":{"k":"0211","tips":["Úchop na šířku ramen, lokty u těla.","Zvedni osu k ramenům bez houpání trupem.","Pomalu spusť až do propnutí."]},
+  "Zdvih s EZ osou":{"k":"0226","tips":["Chyť EZ osu za šikmé části, lokty u těla.","Zvedni k ramenům, nahoře zmáčkni biceps.","Pomalu dolů až do propnutí."]},
+  "Zdvih s jednoručkami":{"k":"0224","v":"ykJmrZ5v0Oo","tips":["Jednoručky podél těla, dlaně dopředu.","Zvedni k ramenům, lokty se nehýbou.","Pomalu spusť až dolů."]},
+  "Kladivový zdvih":{"k":"0227","tips":["Jednoručky drž dlaněmi k sobě jako kladivo.","Zvedni k ramenům, lokty u těla.","Pomalu spusť."]},
+  "Zdvih na šikmé lavici":{"k":"0214","tips":["Lavice asi 45°, ruce volně visí dolů.","Zvedni jednoručky bez pohybu loktů.","Spouštěj pomalu až do úplného propnutí."]},
+  "Koncentrovaný zdvih":{"k":"0220","tips":["Sedni, loket opři o vnitřní stranu stehna.","Zvedni jednoručku k rameni a zmáčkni.","Pomalu spusť až do propnutí."]},
+  "Spider zdvih":{"k":"0245","tips":["Lehni břichem na šikmou lavici, ruce visí dolů.","Zvedni osu, lokty zůstávají na místě.","Pomalu spusť."]},
+  "Scottova lavice":{"k":"0239","tips":["Paže celou plochou na opěrce, podpaží na hraně.","Zvedni osu k ramenům.","Spouštěj pomalu, dole lokty úplně nepropínej švihem."]},
+  "Zdvih na kladce":{"k":"0212","tips":["Stůj čelem ke kladce, lokty u těla.","Zvedni tyč k ramenům, nahoře zmáčkni.","Pomalu povol."]},
+  "Zdvih na kladce jednoruč":{"k":"0247","tips":["Rukojeť v jedné ruce, loket u těla.","Zvedni k rameni bez pohybu trupem.","Pomalu vrať."]},
+  "Kladivový zdvih na kladce s lanem":{"k":"0216","tips":["Lano dlaněmi k sobě, lokty u těla.","Zvedni k ramenům.","Pomalu povol."]},
+  "Bicepsový stroj":{"k":"0253","tips":["Sedačku nastav tak, aby lokty byly v ose stroje.","Zvedni rukojeti k ramenům.","Pomalu vrať."]},
+  "Obrácený zdvih":{"k":"0257","tips":["Úchop nadhmatem, lokty u těla.","Zvedni k ramenům, zápěstí rovně.","Pomalu spusť."]},
+  "Zdvih na zápěstí":{"img":"Palms-Up_Barbell_Wrist_Curl_Over_A_Bench","tips":["Předloktí na lavici, zápěstí přes hranu, dlaně nahoru.","Zvedni osu jen v zápěstí.","Spusť a nech osu sklouznout do prstů."]},
+  "Shyby podhmatem":{"img":"Chin-Up","tips":["Úchop podhmatem na šířku ramen.","Táhni bradu nad hrazdu, lokty k bokům.","Spouštěj se pomalu až do vyvěšení."]},
+  "Zdvih s batohem":{"k":"0224","tips":["Batoh drž za popruhy nebo za rukojeť, lokty u těla.","Zvedni k ramenům.","Pomalu spusť."]},
+  "Zdvih s ručníkem (výdrž)":{"tips":["Přeložený ručník drž v obou rukou, lokty u těla v pravém úhlu.","Šlápni na ručník a táhni nahoru, jako bys zvedal.","Drž a zatínej biceps."]},
+  "Mrtvý tah":{"k":"0099","v":"XxWcirHIwVo","tips":["Osa nad středem chodidla, úchop těsně vedle nohou.","Záda rovná, hrudník nahoru, osa se drží u holení.","Tlač nohama do země a postav se, nahoře se nezakláněj."]},
+  "Shyby":{"k":"0087","v":"Hdc7Mw6BIEE","tips":["Chyť hrazdu nadhmatem o kousek šíř než ramena a pověs se s propnutými lokty.","Nejdřív stáhni lopatky dolů, pak táhni lokty k bokům.","Bradu dostaň nad hrazdu, nohy drž klidně, bez houpání.","Dolů se spouštěj pomalu až do úplného vyvěšení."]},
+  "Shyby s dopomocí na stroji":{"img":"Band_Assisted_Pull-Up","tips":["Klekni na plošinu, víc závaží = víc pomoci.","Táhni bradu nad úchop, lokty k bokům.","Pomalu se spusť dolů."]},
+  "Přítahy v předklonu":{"img":"Bent_Over_Barbell_Row","v":"kBWAon7ItDw","tips":["Předkloň se asi na 45°, záda rovná, kolena lehce pokrčená.","Přitáhni osu k pupku, lokty podél těla.","Pomalu spusť a trup se nehoupe."]},
+  "Pendlay přítahy":{"img":"Bent_Over_Barbell_Row","tips":["Trup skoro vodorovně, osa začíná na zemi.","Výbušně přitáhni k hrudníku.","Polož zpět na zem a nadechni se před dalším."]},
+  "T-bar":{"k":"0029","tips":["Stůj nad osou, záda rovná, hrudník nahoře.","Přitáhni úchop k hrudníku, lopatky stáhni.","Pomalu spusť."]},
+  "Přítahy jednoručky":{"img":"One-Arm_Dumbbell_Row","tips":["Koleno a ruku opři o lavici, záda rovně.","Přitáhni jednoručku k boku, loket podél těla.","Pomalu spusť až do protažení."]},
+  "Přítahy jednoruček na šikmé lavici":{"img":"Dumbbell_Incline_Row","tips":["Lehni břichem na šikmou lavici.","Přitáhni jednoručky k bokům a stáhni lopatky.","Pomalu spusť."]},
+  "Stahování kladky":{"img":"Wide-Grip_Lat_Pulldown","v":"AKl1em_pH_c","tips":["Široký úchop, stehna pod opěrkou.","Stáhni tyč k horní části hrudníku, lokty dolů a dozadu.","Pomalu povol až do propnutí paží."]},
+  "Stahování kladky úzkým úchopem":{"k":"0096","tips":["Úzký úchop (V-rukojeť), lehký záklon.","Stáhni k hrudníku, lopatky dolů.","Pomalu povol."]},
+  "Stahování kladky podhmatem":{"k":"0093","tips":["Úchop podhmatem na šířku ramen.","Stáhni k hrudníku, lokty k bokům.","Pomalu povol."]},
+  "Stahování kladky jednoruč":{"img":"One_Arm_Lat_Pulldown","tips":["Jedna rukojeť, sedni rovně.","Stáhni loket k boku.","Pomalu vrať a nech lopatku vytáhnout nahoru."]},
+  "Stahování kladky za hlavu":{"img":"Wide-Grip_Pulldown_Behind_The_Neck","tips":["Jen pokud máš volná ramena. Lehká váha.","Stáhni tyč za hlavu k šíji, hlava mírně vpřed.","Pomalu povol."]},
+  "Přímé stahování kladky":{"k":"0092","tips":["Stůj čelem ke kladce, paže skoro propnuté.","Stáhni tyč obloukem ke stehnům silou zad.","Pomalu vrať nahoru."]},
+  "Veslování na kladce":{"k":"0025","v":"OeLb503NZHk","tips":["Sedni rovně, kolena lehce pokrčená.","Přitáhni rukojeť k břichu a stáhni lopatky.","Pomalu povol, trup se nehoupe."]},
+  "Přítahy kladky vsedě široce":{"k":"0025","tips":["Široký úchop, sedni rovně.","Přitáhni k hrudníku, lokty do stran.","Pomalu povol."]},
+  "Přítahy kladky jednoruč":{"img":"Seated_One-arm_Cable_Pulley_Rows","tips":["Jedna rukojeť, sedni rovně.","Přitáhni k boku, lopatku stáhni.","Pomalu vrať a protáhni."]},
+  "Veslování na stroji":{"img":"Leverage_Iso_Row","tips":["Hrudník opřený, rukojeti před sebou.","Přitáhni k sobě a stáhni lopatky.","Pomalu vrať."]},
+  "Přítahy na stroji shora":{"img":"Leverage_High_Row","tips":["Sedni, rukojeti nad sebou.","Táhni dolů a dozadu k hrudníku.","Pomalu vrať."]},
+  "Krčení ramen s velkou činkou":{"k":"0030","tips":["Osa před stehny, paže propnuté.","Zvedni ramena k uším, nahoře podrž.","Pomalu spusť, nekruž rameny."]},
+  "Krčení ramen s jednoručkami":{"k":"0005","tips":["Jednoručky podél těla.","Zvedni ramena k uším a podrž.","Pomalu spusť."]},
+  "Hyperextenze":{"k":"0103","tips":["Boky na opěrce, paty zaháknuté.","Spusť trup dolů s rovnými zády.","Zvedni se do roviny s nohama, ne víc."]},
+  "Vis na hrazdě":{"tips":["Chyť hrazdu a pověs se s propnutými lokty.","Ramena nech nahoře u uší, nebo stáhni lopatky lehce dolů.","Dýchej a drž co nejdéle."]},
+  "Přítahy pod stolem":{"k":"0086","tips":["Lehni pod pevný stůl, chyť hranu.","Tělo rovně jako prkno, přitáhni hrudník k desce.","Pomalu spusť."]},
+  "Superman":{"k":"0105","tips":["Lehni na břicho, ruce natažené před sebe.","Zvedni zároveň ruce, hrudník a nohy.","Nahoře podrž a pomalu spusť."]},
+  "Přítahy batohu v předklonu":{"img":"Bent_Over_Barbell_Row","tips":["Předkloň se, záda rovná, batoh v rukou.","Přitáhni batoh k břichu.","Pomalu spusť."]},
+  "Tlaky nad hlavu":{"img":"Standing_Military_Press","v":"_RlRDWO2jfg","tips":["Osa na předních ramenech, úchop o kousek širší než ramena.","Vytlač nad hlavu, hlava jde mírně dopředu pod osu.","Zatni břicho a hýždě, v zádech se neprohýbej."]},
+  "Tlaky s jednoručkami nad hlavu":{"img":"Dumbbell_Shoulder_Press","tips":["Jednoručky v úrovni uší, záda opřená.","Vytlač nahoru, nahoře k sobě.","Pomalu spusť k uším."]},
+  "Arnold press":{"img":"Arnold_Dumbbell_Press","tips":["Začni s jednoručkami před obličejem, dlaně k sobě.","Při tlaku nahoru otáčej dlaně dopředu.","Dolů zpět stejným otočením."]},
+  "Tlaky na stroji (ramena)":{"img":"Machine_Shoulder_Military_Press","tips":["Rukojeti v úrovni ramen, záda opřená.","Vytlač nahoru.","Pomalu vrať."]},
+  "Upažování":{"k":"0018","v":"WJm9zA2NY8E","tips":["Jednoručky u boků, lokty lehce pokrčené.","Zvedni do stran do výšky ramen, malíček lehce nahoru.","Spouštěj pomalu, bez houpání trupem."]},
+  "Upažování na kladce":{"img":"Cable_Seated_Lateral_Raise","tips":["Rukojeť ze spodní kladky v opačné ruce.","Zvedni do strany do výšky ramen.","Pomalu vrať."]},
+  "Upažování na stroji":{"img":"Seated_Side_Lateral_Raise","tips":["Lokty na opěrkách, sedni rovně.","Zvedni lokty do stran do výšky ramen.","Pomalu vrať."]},
+  "Předpažování":{"k":"0033","tips":["Jednoručky před stehny.","Zvedni před sebe do výšky očí s lehce pokrčenými lokty.","Pomalu spusť."]},
+  "Předpažování na kladce":{"k":"0008","tips":["Zády ke kladce, rukojeť mezi nohama.","Zvedni před sebe do výšky očí.","Pomalu spusť."]},
+  "Zapažování (zadní delty)":{"k":"0032","tips":["Předkloň se (nebo opři čelo o lavici), jednoručky pod tebou.","Zvedni do stran lokty napřed.","Pomalu spusť."]},
+  "Zadní delty na motýlku":{"img":"Reverse_Flyes","tips":["Sedni čelem k opěrce, rukojeti před sebou.","Rozpaž dozadu, lokty lehce pokrčené.","Pomalu vrať."]},
+  "Zadní delty na kladce":{"img":"Cable_Rear_Delt_Fly","tips":["Kladky ve výšce ramen, lana zkřížená.","Roztáhni ruce do stran a dozadu.","Pomalu vrať."]},
+  "Face pull":{"img":"Face_Pull","v":"0Po47vvj9g4","tips":["Kladka ve výšce očí, lano nadhmatem.","Táhni k obličeji a lokty drž vysoko.","Na konci roztáhni lano a otoč ruce dozadu, jako bys ukazoval svaly.","Lopatky stáhni k sobě, pomalu vrať."]},
+  "Přítahy k bradě":{"k":"0014","tips":["Úchop na šířku ramen.","Táhni osu podél těla nahoru, lokty vedou.","Lokty jen do výšky ramen, pomalu dolů."]},
+  "Landmine tlak":{"img":"Landmine_Linear_Jammer","tips":["Konec osy v rohu nebo v držáku, druhý konec u ramene.","Vytlač šikmo nahoru a dopředu.","Pomalu vrať k rameni."]},
+  "Kliky ve štice":{"tips":["Z kliku zvedni zadek nahoru do obráceného V.","Spouštěj hlavu mezi ruce, lokty dozadu.","Vytlač zpět nahoru."]},
+  "Stoj na rukou u zdi":{"img":"Handstand_Push-Ups","tips":["Ruce na šířku ramen kousek od zdi, nohy vyhoď na zeď.","Zatni břicho, tělo rovné.","Drž, nebo zkus pomalu pokrčit lokty."]},
+  "Upažování s lahvemi":{"k":"0018","tips":["Lahve u boků, lokty lehce pokrčené.","Zvedni do stran do výšky ramen.","Pomalu spusť."]},
+  "Stahování kladky (triceps)":{"k":"0207","v":"nMqQNGo4Jtg","tips":["Lokty u boků, tyč v úrovni hrudníku.","Propni ruce dolů, lokty se nehýbou.","Pomalu povol."]},
+  "Stahování kladky lanem":{"k":"0206","tips":["Lano v rukou, lokty u boků.","Propni dolů a na konci roztáhni lano do stran.","Pomalu povol."]},
+  "Stahování kladky jednoruč (triceps)":{"k":"0166","tips":["Jedna rukojeť, loket u boku.","Propni ruku dolů.","Pomalu vrať."]},
+  "Tlaky nad hlavu na kladce":{"img":"Cable_Rope_Overhead_Triceps_Extension","tips":["Zády ke kladce, lano za hlavou.","Propni ruce dopředu nad hlavu, lokty u hlavy.","Pomalu povol za hlavu."]},
+  "Francouzský tlak":{"img":"EZ-Bar_Skullcrusher","tips":["Lehni, osa nad čelem, lokty míří ke stropu.","Spouštěj osu k čelu jen v loktech.","Propni zpět nahoru."]},
+  "Francouzský tlak s jednoručkami":{"k":"0181","tips":["Lehni, jednoručky nad hrudníkem dlaněmi k sobě.","Spouštěj k uším, lokty se nehýbou.","Propni zpět."]},
+  "Tlak jednoručkou nad hlavu":{"k":"0192","tips":["Jednoručku drž oběma rukama za hlavou.","Propni ruce nahoru, lokty u hlavy.","Pomalu spusť za hlavu."]},
+  "Zapažování s jednoručkou":{"k":"0204","tips":["Předkloň se, loket u boku v pravém úhlu.","Propni ruku dozadu.","Pomalu vrať."]},
+  "Úzký bench":{"k":"0049","tips":["Úchop na šířku ramen, lokty u těla.","Spouštěj osu na spodní část hrudníku.","Vytlač silou tricepsu."]},
+  "Tricepsový stroj":{"k":"0210","tips":["Lokty na opěrce, sedni rovně.","Propni ruce.","Pomalu vrať."]},
+  "Dipy na stroji":{"img":"Dip_Machine","tips":["Sedni rovně, rukojeti vedle těla.","Tlač dolů do propnutí.","Pomalu vrať."]},
+  "Kliky na bradlech (triceps)":{"k":"0054","tips":["Trup co nejvíc svisle, lokty u těla.","Spusť se do pravého úhlu v loktech.","Vytlač nahoru."]},
+  "Diamantové kliky":{"k":"0188","tips":["Ruce k sobě pod hrudník, palce a ukazováčky tvoří kosočtverec.","Spusť hrudník k rukám, lokty u těla.","Vytlač nahoru."]},
+  "Dipy o židli":{"k":"0162","tips":["Ruce za sebou na hraně židle, nohy natažené.","Spusť se, dokud nemáš lokty v pravém úhlu.","Vytlač nahoru."]},
+  "Úzké kliky":{"k":"0188","tips":["Ruce na šířku ramen nebo užší, lokty u těla.","Spusť hrudník k zemi.","Vytlač nahoru."]},
+  "Zkracovačky":{"k":"0291","tips":["Lehni, kolena pokrčená, ruce u spánků.","Zvedni lopatky od země zatnutím břicha.","Pomalu spusť, bradu netlač k hrudníku."]},
+  "Šikmé zkracovačky":{"k":"0289","tips":["Lehni, ruce u spánků.","Zvedni a stoč trup k opačnému kolenu.","Střídej strany."]},
+  "Zkracovačky na kladce":{"k":"0288","tips":["Klekni pod kladku, lano u hlavy.","Stoč trup dolů silou břicha, boky stojí.","Pomalu vrať."]},
+  "Břišní stroj":{"img":"Ab_Crunch_Machine","tips":["Sedni a opři se, chyť rukojeti.","Stoč se dopředu silou břicha.","Pomalu vrať."]},
+  "Zvedání nohou ve visu":{"img":"Hanging_Leg_Raise","tips":["Pověs se na hrazdu.","Zvedni natažené nohy do vodorovné nebo výš, bez houpání.","Pomalu spusť."]},
+  "Zvedání kolen ve visu":{"img":"Hanging_Leg_Raise","tips":["Pověs se na hrazdu.","Přitáhni kolena k hrudníku a podsaď pánev.","Pomalu spusť."]},
+  "Zvedání nohou v opoře":{"img":"Hanging_Leg_Raise","tips":["Lokty a předloktí na opěrkách, záda opřená.","Zvedni kolena nebo nohy nahoru.","Pomalu spusť, bez houpání."]},
+  "Zvedání nohou vleže":{"k":"0021","tips":["Lehni, ruce pod zadek.","Zvedni natažené nohy do svislé.","Spouštěj pomalu, bedra drž u země."]},
+  "Ab kolečko":{"img":"Ab_Roller","tips":["Klekni a chyť kolečko pod rameny.","Rolluj dopředu s rovnými zády, jen kam udržíš.","Stáhni se zpět silou břicha."]},
+  "Russian twist":{"img":"Russian_Twist","tips":["Sedni, záklon asi 45°, nohy můžou být nad zemí.","Otáčej trup ze strany na stranu.","Pohyb dělej trupem, ne jen rukama."]},
+  "Dřevorubec na kladce":{"img":"Standing_Cable_Wood_Chop","tips":["Kladka nahoře, chyť rukojeť oběma rukama.","Stáhni šikmo přes tělo dolů k opačnému koleni, otáčej trup.","Pomalu vrať."]},
+  "Pallof press":{"img":"Pallof_Press","tips":["Stůj bokem ke kladce, rukojeť u hrudníku.","Vytlač ruce před sebe a nenech se stočit.","Podrž a vrať."]},
+  "Horolezec":{"img":"Mountain_Climbers","tips":["Pozice kliku, tělo rovné.","Střídavě přitahuj kolena k hrudníku.","Boky drž dole, svižné tempo."]},
+  "Plank":{"img":"Plank","v":"B296mZDhrP4","tips":["Opři se o předloktí, lokty pod rameny.","Tělo rovné jako prkno, zatni břicho a hýždě.","Drž a dýchej."]},
+  "Boční plank":{"k":"0113","tips":["Opři se o předloktí, tělo bokem.","Zvedni boky do roviny.","Drž a pak vyměň strany."]},
+  "Hollow hold":{"tips":["Lehni na záda, bedra přitisknutá k zemi.","Zvedni ramena a natažené nohy kousek nad zem.","Drž jako loďka, bedra se nezvedají."]}
+};
 function evIntroSheet(sh){
   const e = EVENTS.find(x => x.id === sh.ev); if (!e) return "";
   if (e.id === "xmas") return xmIntroSheet(e);
@@ -10489,7 +10676,7 @@ function exSheet(ex){
   const lastWork = [...sets].reverse().find(x => !x.wu);
   return `<div class="scrim"><div class="sheet" role="dialog" aria-label="${esc(ex)}">
     <div class="sheethead"><div><div class="eyebrow" style="color:${s.mood==="light"?"var(--i1)":"var(--ember)"}">${PNAME[part]} · ${s.mood==="heavy"?"Makám":"Pohoda"}${ph ? " · jednoručky" : timed ? " · výdrž" : ""}</div><h3>${esc(ex)}</h3></div><button class="x" data-act="close" aria-label="Zavřít">×</button></div>
-    ${exFigure(ex, part)}
+    ${exFigure(ex, part, true)}
     <div class="note"><input id="exnote" value="${esc(note)}" placeholder="+ poznámka (sedačka, úchop…)" maxlength="80" aria-label="Poznámka ke cviku" ${S.demo||S.readOnly?"disabled":""}></div>
     ${UNI.has(ex) && !timed ? `<div class="seg umode"><button data-act="umode" data-id="0" aria-pressed="${!uni}">Obě ${ph ? "ruce" : "strany"} najednou</button><button data-act="umode" data-id="1" aria-pressed="${uni}">Každá zvlášť · L | P</button></div>` : ""}
     ${drop ? `<div class="info" style="font-size:13px;margin-bottom:10px">Shoz k sérii <b class="num">${setTxtS(drop)}</b>. Uber váhu a jeď do selhání. <button class="inl" data-act="dropx">Zrušit</button></div>`
@@ -11144,6 +11331,7 @@ Přihlas se Googlem a pak buď zadej kód od kámoše, nebo dej „Začít sám�
     case "demo-on": S.demo = true; S.demoPlayers = makeDemo(); S.demoChat = demoChat(); S.sheet = null; S.draftPlan = null; bump(); render(); window.scrollTo(0,0); break;
     case "demo-off": S.demo = false; S.demoPlayers = null; S.demoReactions = null; S.demoChat = null; S.sheet = null; bump(); render(); break;
     case "period": S.period = id === "week" ? "week" : "m"; render(); break;
+    case "howtgl": { S.howOpen = S.howOpen || {}; const cur = S.howOpen[id] ?? !(me()?.workouts || []).some(w => workSets(w).some(x => x.ex === id)); S.howOpen[id] = !cur; render(); break; }
     case "musc": S.muscSel = S.muscSel === id ? null : id; render(); break;
     case "muscmode": S.muscMode = id; render(); break;
     case "muscrival": S.muscRival = id; render(); break;
