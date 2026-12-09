@@ -1306,6 +1306,9 @@ html body.insess .evsnow,html body.insess .evemb,html body.insess .evfw,html bod
 .ad{aspect-ratio:1;display:grid;place-items:center;border:1px solid #2a3a33;background:#0d1412;font-size:12px;color:#5d6b64}
 .ad.open{border-color:#d4b25a;background:radial-gradient(circle,rgba(240,214,138,.22),transparent 70%),#10201a}
 .ad.open svg{width:70%;height:70%}
+.exaway-t{display:flex;justify-content:space-between;align-items:center;width:100%;margin:10px 0 6px;padding:10px 12px;font:inherit;font-size:13px;color:var(--muted);background:transparent;border:1px dashed var(--line2);cursor:pointer}
+.exaway-t span{color:var(--dim)}
+.ex.away .nm .mini{opacity:.8}
 .ad{padding:0;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ad:active{transform:scale(.94)}
 .ad.wrap{border-color:#7fd1a0;background:radial-gradient(circle,rgba(127,209,160,.28),transparent 70%),#10201a;box-shadow:0 0 10px rgba(127,209,160,.4)}
@@ -5406,7 +5409,36 @@ const EXDB = [
   ["Horolezec","bricho","v",{abs:1,quad:.2},"H",.2,""],
   ["Plank","bricho","v",{abs:.8,oblique:.6},"th",0,"prkno"],
   ["Boční plank","bricho","v",{oblique:1,abs:.4},"thu",0,"prkno"],
-  ["Hollow hold","bricho","v",{abs:1},"th",0,"lodička výdrž"]
+  ["Hollow hold","bricho","v",{abs:1},"th",0,"lodička výdrž"],
+  ["Výpady chůzí","nohy","v",{quad:1,glute:.8,adduct:.3,ham:.2},"Hu",.7,"walking lunge výpady v chůzi"],
+  ["Výstupy na židli","nohy","v",{quad:1,glute:.8,adduct:.2},"Hu",.8,"step up výstup schod"],
+  ["Most na jedné noze","nohy","v",{glute:1,ham:.5},"Hu",.5,"single leg glute bridge"],
+  ["Zanožování v kleku","nohy","v",{glute:1,ham:.3},"Hu",.2,"donkey kick kopy vzad"],
+  ["Nordický zákop","nohy","v",{ham:1,glute:.4,calf:.2},"H",.6,"nordic curl hamstring"],
+  ["Výpony na jedné noze","nohy","v",{calf:1},"Hu",1,"lýtka calf"],
+  ["Angličáky","nohy","v",{quad:.8,glute:.6,chest:.4,triceps:.3,abs:.3,calf:.3},"H",.6,"burpees burpee"],
+  ["Kliky na kolenou","prsa","v",{chest:1,triceps:.5,delt_f:.4},"H",.45,"knee push up kliky z kolen"],
+  ["Kliky s rukama na vyvýšení","prsa","v",{chest:1,triceps:.4,delt_f:.4},"H",.5,"incline push up kliky o stůl"],
+  ["Výbušné kliky","prsa","v",{chest:1,triceps:.6,delt_f:.5},"H",.65,"plyo tleskací clap push up"],
+  ["Lukostřelecké kliky","prsa","v",{chest:1,triceps:.5,delt_f:.5,abs:.2},"Hu",.75,"archer push up"],
+  ["Kliky na jedné ruce","prsa","v",{chest:1,triceps:.7,delt_f:.5,abs:.5,oblique:.5},"Hu",.8,"one arm push up"],
+  ["Kliky s rotací do bočního planku","prsa","v",{chest:.9,oblique:.7,delt_f:.5,triceps:.4,abs:.4},"H",.65,"t push up"],
+  ["Hodinové kliky","prsa","v",{chest:1,delt_f:.5,triceps:.4,abs:.3},"H",.65,"clock push up"],
+  ["Spiderman kliky","prsa","v",{chest:1,oblique:.6,abs:.4,triceps:.4,delt_f:.4},"H",.65,"spider push up"],
+  ["Hindu kliky","prsa","v",{chest:.8,delt_f:.9,triceps:.6,lowback:.3},"H",.6,"hindu push up dive bomber"],
+  ["Ručníkové přítahy ve dveřích","zada","v",{midback:1,lats:.6,biceps:.5,forearm:.4},"H",.5,"door row přítahy dveře"],
+  ["Y-T-W vleže","zada","v",{delt_r:1,midback:.8,traps:.6,lowback:.3},"H",.1,"ytw lopatky"],
+  ["Kliky ve stojce u zdi","ramena","v",{delt_f:1,triceps:.7,traps:.4,delt_s:.3},"H",.95,"handstand push up"],
+  ["Kliky ve štice s nohama na židli","ramena","v",{delt_f:1,triceps:.6,chest:.3,traps:.3},"H",.8,"elevated pike push up"],
+  ["Tricepsové kliky z předloktí","triceps","v",{triceps:1,abs:.3},"H",.55,"tricep extension bodyweight"],
+  ["Úzké kliky s rukama na vyvýšení","triceps","v",{triceps:1,chest:.5},"H",.5,"incline close grip"],
+  ["Dead bug","bricho","v",{abs:1,oblique:.3},"H",.2,"mrtvý brouk"],
+  ["Sedy-lehy","bricho","v",{abs:1,oblique:.3},"H",.35,"sit up"],
+  ["Obrácené zkracovačky","bricho","v",{abs:1},"H",.3,"reverse crunch"],
+  ["Nůžky vleže","bricho","v",{abs:1,quad:.2},"H",.25,"flutter kicks"],
+  ["Sklapovačky","bricho","v",{abs:1},"H",.35,"v up jackknife lodička"],
+  ["Kolo vleže","bricho","v",{abs:1,oblique:.8},"H",.25,"bicycle crunch"],
+  ["Dotyky pat","bricho","v",{oblique:1,abs:.4},"H",.2,"heel touch"]
 ];
 const EXI = Object.fromEntries(EXDB.map(e => [e[0], e]));
 const EQ_NAMES = {c:"Činka", j:"Jednoručky", k:"Kladka", s:"Stroj", v:"Vlastní váha", o:"Ostatní"};
@@ -5442,7 +5474,7 @@ const OUT_TITLES = [[0,"Poutník"],[3,"Stopař"],[10,"Lovec"],[25,"Strážce hor
 const LEAGUES = [[0,"Železná","#8a8b90"],[400,"Bronzová","#a8774b"],[900,"Stříbrná","#b4b9c1"],[1400,"Zlatá","#c6a25c"],[1900,"Platinová","#a9bdb4"],[2400,"Diamantová","#8fb4c6"],[3000,"Legendární","#c22d27"]];
 /* carries: weight is per hand, the second number is metres, one set = one round; tonnage = both hands per round */
 const DIST = new Set([]);   /* no carry exercise in the gym list right now; farmer's walk lives under activities */
-const PUSHUPS = new Set(["Kliky","Široké kliky","Kliky s nohama nahoře","Kliky o židle","Diamantové kliky","Úzké kliky","Kliky ve štice"]);
+const PUSHUPS = new Set(["Kliky","Široké kliky","Kliky s nohama nahoře","Kliky o židle","Diamantové kliky","Úzké kliky","Kliky ve štice","Kliky na kolenou","Kliky s rukama na vyvýšení","Výbušné kliky","Lukostřelecké kliky","Kliky na jedné ruce","Kliky s rotací do bočního planku","Hodinové kliky","Spiderman kliky","Hindu kliky","Kliky ve stojce u zdi","Kliky ve štice s nohama na židli","Úzké kliky s rukama na vyvýšení"]);
 const isBW = ex => ex in BWF;
 const bodyKg = p => { const b = (p?.bw||[]).slice().sort((a,c) => a.t - c.t).pop(); return b ? b.kg : 75; };
 const setLoad = s => s.t ? 0 : (s.load != null ? s.load : (s.w||0));
@@ -7310,8 +7342,12 @@ function guideSheet(sh){
 }
 
 /* ===== Co je nového: version + short release notes ===== */
-const APP_VER = 105;
+const APP_VER = 106;
 const NEWS = [
+  {v:106, d:"9. 12.", t:"Doma a ve fitku zvlášť", items:[
+    ["Doma je doma", "Při tréninku Doma uvidíš jen cviky, které jdou udělat doma. Ve Fitku zase jen cviky do posilovny. Ty druhé najdeš dole pod Cviky z fitka nebo Cviky na doma."],
+    ["29 nových domácích cviků", "Hlavně kliky (na kolenou, výbušné, lukostřelecké, na jedné ruce, ve stojce…), k tomu výpady chůzí, výstupy na židli, nordický zákop, sedy-lehy, nůžky a další."],
+    ["Jak na to", "I nové cviky mají rady a u většiny obrázek pohybu."]]},
   {v:105, d:"3. 12.", t:"Jak na to", items:[
     ["Jak na cvik", "U každého cviku je tlačítko Jak na to. Ukáže obrázek začátku a konce pohybu a pár rad, na co si dát pozor."],
     ["Video", "Pod radami je odkaz na video. U hlavních cviků vede rovnou na ověřený návod."],
@@ -9904,11 +9940,12 @@ function applyExFilter(){
   const q = normS(inp.value.trim()); S.exq = inp.value;
   let shown = 0;
   document.querySelectorAll(".exlist .ex").forEach(b => {
-    const oth = b.classList.contains("oth"), hit = !q || b.dataset.s.includes(q);
-    b.hidden = oth ? !(q && hit) : !hit;
+    const oth = b.classList.contains("oth"), away = b.classList.contains("away"), hit = !q || b.dataset.s.includes(q);
+    b.hidden = oth ? !(q && hit) : away ? !(hit && (q || S.exAway)) : !hit;
     if (!b.hidden) shown++;
   });
   const nn = $(".exnone"); if (nn) nn.hidden = !(q && !shown);
+  const at = $(".exaway-t"); if (at) at.hidden = !!q;
 }
 document.addEventListener("input", e => { if (e.target.id === "gname"){ const n = $("#gpn"); if (n) n.textContent = e.target.value || "Jméno guildy"; } if (e.target.id === "gmotto"){ const n = $("#gpm"); if (n) n.textContent = e.target.value ? "„" + e.target.value + "“" : ""; }
   if (e.target.id === "exq") applyExFilter(); if (e.target.id === "newex" && S.newEx) S.newEx.name = e.target.value; });
@@ -9920,12 +9957,14 @@ function sessionView(){
   const st = myStats();
   const home = s.loc === "home", tried = new Set(Object.keys(st.exCount));
   const libFor = pt => { const custom = allCustom().filter(c => c.part === pt).map(c => c.name);
-    return [...new Set(home ? [...(HOME_LIB[pt]||[]), ...custom, ...(LIB[pt]||[]).filter(e => isBW(e) || tried.has(e))] : [...(LIB[pt]||[]), ...custom, ...(HOME_LIB[pt]||[]).filter(e => tried.has(e))])]; };
+    return [...new Set(home ? [...(HOME_LIB[pt]||[]), ...custom] : [...(LIB[pt]||[]), ...custom])]; };
+  const awayFor = pt => { const mine = new Set(libFor(pt)); return (home ? LIB[pt] || [] : (HOME_LIB[pt] || []).filter(e => EXI[e][4].includes("H"))).filter(e => !mine.has(e)); };
   const eqOf = ex => EXI[ex] ? EXI[ex][2] : (custOf(ex)?.type === "bw" || custOf(ex)?.type === "t" ? "v" : "o");
   const eqf = S.eqf && EQ_NAMES[S.eqf] ? S.eqf : null;
   let lib = libFor(part).filter(e => !eqf || eqOf(e) === eqf);
   const q = (s.queue||[]).filter(e => lib.includes(e));
   lib = [...q, ...lib.filter(e => !q.includes(e)).sort((a,b) => (st.exCount[b]||0) - (st.exCount[a]||0))];
+  const away = awayFor(part).filter(e => !eqf || eqOf(e) === eqf).sort((a,b) => (st.exCount[b]||0) - (st.exCount[a]||0));
   const others = PARTS.filter(x => x.id !== part).flatMap(x => libFor(x.id).filter(e => !lib.includes(e) && (!eqf || eqOf(e) === eqf)).map(e => [e, x.id]));
   const eqs = Object.keys(EQ_NAMES).filter(k => libFor(part).some(e => eqOf(e) === k));
   const srch = ex => esc(normS(ex + " " + (EXI[ex]?.[6] || "")));
@@ -9955,6 +9994,8 @@ function sessionView(){
         <div class="sub">${sg ? `Minule ${setTxtS(sg.last)} · návrh ${setTxt(ex, sg.w, sg.r, sg.last.r2 != null ? sg.r : null, PAIR.has(ex))}` : "Ještě nezkoušeno"}</div></div>
         <span class="exc">${n ? `<span class="notch">${today.slice(-6).map(x => `<i class="${x.pr ? "pr" : ""}"></i>`).join("")}</span>` : ""}<b class="num ${n?"on":""}">${n}</b></span></button>`;
     }).join("")}
+    ${away.length ? `<button class="exaway-t" data-act="exaway" aria-expanded="${!!S.exAway}">${home ? "Cviky z fitka" : "Cviky na doma"} (${away.length}) <span>${S.exAway ? "▴" : "▾"}</span></button>` : ""}
+    ${away.map(ex => { const sg = suggestion(p, ex, s.mood), n = done[ex] || 0; return `<button class="ex away"${S.exAway ? "" : " hidden"} data-act="openex" data-id="${esc(ex)}" data-s="${srch(ex)}"><div class="ex-body"><div class="nm">${esc(ex)} <span class="mini">${home ? "fitko" : "doma"}</span></div><div class="sub">${sg ? `Minule ${setTxtS(sg.last)}` : "Ještě nezkoušeno"}</div></div><span class="exc"><b class="num ${n ? "on" : ""}">${n}</b></span></button>`; }).join("")}
     ${others.map(([ex, pt]) => { const sg = suggestion(p, ex, s.mood); return `<button class="ex oth" hidden data-act="openex" data-id="${esc(ex)}" data-part="${pt}" data-s="${srch(ex)}"><div class="ex-body"><div class="nm">${esc(ex)} <span class="mini">${PNAME[pt]}</span></div><div class="sub">${sg ? `Minule ${setTxtS(sg.last)}` : "Ještě nezkoušeno"}</div></div><span class="exc"><b class="num">0</b></span></button>`; }).join("")}
     <div class="exnone" hidden>Nic takového tu není. Přidej si ho dole jako vlastní cvik.</div>
     <div class="addex"><input id="newex" placeholder="Vlastní cvik: ${PNAME[part].toLowerCase()}…" maxlength="40" aria-label="Název vlastního cviku" value="${esc(S.newEx?.name || "")}"><button data-act="addex">${S.newEx ? "Zrušit" : "Přidat"}</button></div>
@@ -11074,6 +11115,35 @@ function xmIntroSheet(e){
 
 /* ---- jak na cvik: kresby začátku a konce pohybu (Everkinetic, CC BY-SA 4.0), jinak fotky (free-exercise-db, volné dílo), rady a video ---- */
 const EXINFO = {
+  "Výpady chůzí":{"img":"Bodyweight_Walking_Lunge","tips":["Velký krok vpřed, zadní koleno jde skoro k zemi.","Přední koleno nad kotníkem, trup rovně.","Odraz se přední nohou rovnou do dalšího kroku."]},
+  "Výstupy na židli":{"img":"Step-up_with_Knee_Raise","tips":["Celé chodidlo na pevnou židli nebo schod.","Vystup silou přední nohy, zadní se jen nadzvedne.","Dolů pomalu a pod kontrolou."]},
+  "Most na jedné noze":{"img":"Single_Leg_Glute_Bridge","tips":["Vleže na zádech, jedna noha pokrčená, druhá natažená ve vzduchu.","Tlač patou do země a zvedni boky do roviny.","Nahoře zatni hýždě a pomalu spusť."]},
+  "Zanožování v kleku":{"img":"Glute_Kickback","tips":["Na kolenou a dlaních, záda rovná.","Pokrčenou nohu tlač patou ke stropu.","Bedra neprohýbej, pohyb jde z hýždě."]},
+  "Nordický zákop":{"img":"Floor_Glute-Ham_Raise","tips":["Klekni si a zaklesni paty pod gauč nebo ať ti je někdo drží.","Pomalu padej dopředu s rovným tělem, brzdi zadní stranou stehen.","Dole se chytni rukama a odraz zpět nahoru."]},
+  "Výpony na jedné noze":{"tips":["Stoupni si špičkou na schod, pata visí dolů.","Zvedni se co nejvýš na špičku a chvilku podrž.","Pomalu spusť patu pod úroveň schodu."]},
+  "Angličáky":{"tips":["Z dřepu dej ruce na zem a vykopni nohy do kliku.","Udělej klik, přiskoč nohama zpátky k rukám.","Vyskoč nahoru s rukama nad hlavou."]},
+  "Kliky na kolenou":{"tips":["Opři se o kolena, tělo od kolen po hlavu rovně.","Spusť hrudník k zemi, lokty asi 45° od těla.","Dobrý start, než zvládneš klasické kliky."]},
+  "Kliky s rukama na vyvýšení":{"img":"Incline_Push-Up","tips":["Ruce na stůl, lavici nebo opěradlo gauče.","Tělo jako prkno, hrudník jde k hraně.","Čím výš ruce, tím lehčí klik."]},
+  "Výbušné kliky":{"img":"Plyo_Push-up","tips":["Spusť se jako u kliku.","Vystřel nahoru tak silně, až se ruce odlepí od země.","Dopadni měkce s pokrčenými lokty a navaž dalším."]},
+  "Lukostřelecké kliky":{"tips":["Ruce hodně široko, prsty ven.","Spouštěj se k jedné ruce, druhá zůstává natažená.","Střídej strany, zadek ani boky nepadají."]},
+  "Kliky na jedné ruce":{"img":"Single-Arm_Push-Up","tips":["Nohy široko, volná ruka za zády.","Spusť se pomalu, boky drž rovně k zemi.","Kdo to ještě nedá, začne s rukou na vyvýšení."]},
+  "Kliky s rotací do bočního planku":{"img":"Push_Up_to_Side_Plank","tips":["Udělej klik.","Nahoře se otoč do bočního planku a zvedni ruku ke stropu.","Vrať se a další klik zakonči na druhou stranu."]},
+  "Hodinové kliky":{"img":"Clock_Push-Up","tips":["Po každém kliku popojdi rukama o kus do strany.","Nohy zůstávají na místě, tělo se točí jako ručička.","Po kruhu se vrať na druhou stranu."]},
+  "Spiderman kliky":{"tips":["Při spouštění přitáhni koleno k lokti stejné strany.","Tělo zůstává rovné, boky nepadají.","Střídej nohy."]},
+  "Hindu kliky":{"tips":["Začni ve štice, zadek nahoře.","Prohoupni se hlavou těsně nad zemí dopředu do záklonu.","Vrať se zpátky do štiky."]},
+  "Ručníkové přítahy ve dveřích":{"tips":["Ručník přehoď přes kliku pevně zavřených dveří, konce drž v rukou.","Zakloň se s rovným tělem, nohy u dveří.","Přitáhni hrudník k ruce, stáhni lopatky."]},
+  "Y-T-W vleže":{"tips":["Lehni si na břicho, čelo nad zemí.","Zvedni ruce postupně do tvaru Y, T a W.","Stahuj lopatky k sobě, pohyb je malý a pomalý."]},
+  "Kliky ve stojce u zdi":{"img":"Handstand_Push-Ups","tips":["Stojka zády ke zdi, ruce na šířku ramen.","Spouštěj hlavu pomalu k zemi, ideálně na polštář.","Vytlač zpět nahoru, tělo zpevněné."]},
+  "Kliky ve štice s nohama na židli":{"tips":["Nohy na židli, ruce na zemi, zadek nahoru do obráceného V.","Spouštěj hlavu mezi ruce, lokty dozadu.","Těžší verze kliků ve štice, skoro jako stojka."]},
+  "Tricepsové kliky z předloktí":{"img":"Body_Tricep_Press","tips":["Začni v planku na předloktích.","Natlač se do natažených paží jen silou tricepsu.","Pomalu se vrať na předloktí."]},
+  "Úzké kliky s rukama na vyvýšení":{"img":"Incline_Push-Up_Close-Grip","tips":["Ruce úzko na stole nebo lavici.","Lokty drž u těla.","Lehčí verze diamantových kliků."]},
+  "Dead bug":{"img":"Dead_Bug","tips":["Vleže na zádech, ruce ke stropu, kolena nad boky.","Pomalu natáhni opačnou ruku a nohu nad zem.","Bedra drž přitlačená k zemi."]},
+  "Sedy-lehy":{"img":"Sit-Up","tips":["Kolena pokrčená, chodidla na zemi.","Zvedni trup až nahoru, netahej se za hlavu.","Dolů pomalu."]},
+  "Obrácené zkracovačky":{"img":"Reverse_Crunch","tips":["Vleže na zádech, kolena pokrčená nad boky.","Přitáhni kolena k hrudníku a zvedni pánev od země.","Pomalu zpátky, bez švihu."]},
+  "Nůžky vleže":{"img":"Flutter_Kicks","tips":["Vleže na zádech, nohy natažené kousek nad zemí.","Rychle střídej nohy nahoru a dolů.","Bedra drž u země."]},
+  "Sklapovačky":{"img":"Jackknife_Sit-Up","tips":["Vleže natažený, ruce za hlavou na zemi.","Zvedni naráz trup i nohy a dotkni se špiček.","Pomalu se rozlož zpátky."]},
+  "Kolo vleže":{"img":"Air_Bike","tips":["Ruce u hlavy, nohy nad zemí.","Přitáhni loket k opačnému koleni, druhou nohu natáhni.","Střídej strany jako při šlapání."]},
+  "Dotyky pat":{"img":"Alternate_Heel_Touchers","tips":["Vleže, kolena pokrčená, ramena kousek nad zemí.","Ukláněj se do stran a sahej rukou na patu.","Ramena drž nahoře celou sérii."]},
   "Dřep":{"k":"0122","v":"bEv6CCg2BC8","tips":["Chodidla na šířku ramen, špičky lehce ven.","Sedni dozadu a dolů, kolena jdou směrem nad špičky.","Hrudník nahoře, záda rovná, paty na zemi.","Dolů aspoň tak, aby stehna byla vodorovně. Nahoru tlač přes celé chodidlo."]},
   "Čelní dřep":{"k":"0138","tips":["Osa leží vpředu na ramenou, lokty vysoko před tělem.","Trup drž co nejvíc svisle, sedej rovně dolů mezi paty.","Lokty nepouštěj dolů, jinak osa sjede z ramen."]},
   "Hack dřep":{"k":"0123","tips":["Záda celou dobu opřená, chodidla na šířku ramen uprostřed plošiny.","Spouštěj se pomalu, kolena jdou ve směru špiček.","Tlač přes paty, nahoře kolena úplně nezamykej."]},
@@ -11854,6 +11924,7 @@ document.addEventListener("click", async e => {
     case "plan": S.planSel = S.planSel.includes(id) ? S.planSel.filter(x => x !== id) : [...S.planSel, id]; S.editParts = true; render(); break;
     case "mood": S.mood = id; render(); break;
     case "loc": S.loc = id; lsSet("iq.loc", id); render(); break;
+    case "exaway": S.exAway = !S.exAway; render(); break;
     case "sloc": S.session.loc = S.session.loc === "home" ? "gym" : "home"; S.loc = S.session.loc; lsSet("iq.loc", S.loc); persistSession(); render(); break;
     case "start": if (canWrite() && S.planSel.length) startSession(S.planSel); break;
     case "repeat": {
