@@ -703,6 +703,7 @@ h2.sec small{order:2;font-weight:400;letter-spacing:.04em;text-transform:none;fo
 .lbrow.lbplate{grid-template-columns:18px 46px minmax(0,1fr) auto;gap:10px;padding:10px 2px}
 .lsock{width:46px;height:46px;display:block}
 .lsock svg{width:100%;height:100%;display:block}
+svg.csock,svg.vnf{overflow:visible}
 .lmain{min-width:0;display:flex;flex-direction:column;gap:2px}
 .lbplate .ln{display:flex;align-items:center;gap:6px;min-width:0}
 .lnick{font-family:var(--f-display);font-weight:700;font-size:14.5px;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -6964,7 +6965,7 @@ function cosIcon(id){
   if (c.crest) return crestSVG(c.crest);
   if (c.slot === "orn") return ORN[id];
   if (c.slot === "plate") return V_SK.has(id) ? `<span class="skmini sk sk-${id}"><span></span></span>` : PLATE_ICON2(id);
-  if (c.slot === "frame") return `<svg class="vn" viewBox="0 0 62 62">${HEX}${FRAME[id]}</svg>`;
+  if (c.slot === "frame") return `<svg class="vn vnf" viewBox="0 0 62 62">${HEX}${FRAME[id]}</svg>`;
   return `<span class="ttl">${esc(c.n)}</span>`;
 }
 function wardrobe(p){
@@ -8680,7 +8681,7 @@ function crestSocket(pid){
   const glyph = c && CREST_ART[cid] ? `<g transform="translate(16.3 13.3) scale(1.22)" fill="none" color="${ink}" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))">${CREST_ART[cid]}</g>`
     : c ? `<g transform="translate(18 15) scale(1.08)" fill="none" stroke="${ink}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${c[2]}</g>`
     : `<text x="31" y="38" text-anchor="middle" font-family="Cinzel,Georgia,serif" font-weight="700" font-size="17" fill="${ink}">${esc((p.nick||"?").trim()[0]||"?").toUpperCase()}</text>`;
-  return `<svg viewBox="0 0 62 62" aria-hidden="true">
+  return `<svg class="csock" viewBox="0 0 62 62" aria-hidden="true">
     <path d="M31 1 57 16V46L31 61 5 46V16Z" fill="#0b0a0b" stroke="${cursed ? "#5a2a26" : fr}" stroke-width="2.4"/>
     <path d="M31 6.5 52 18.5V43.5L31 55.5 10 43.5V18.5Z" fill="#1a1619"${tier === "rust" ? ' stroke="#3a2418"' : tier === "legend" ? ' stroke="#5a1614"' : ""}/>
     ${glyph}
