@@ -5485,6 +5485,8 @@ const setVol = s => (s.t ? 0 : s.d ? setLoad(s) : setLoad(s) * sideReps(s)) + (s
 const effW = s => s.ph || !PAIR.has(s.ex) ? (s.w||0) : (s.w||0)/2;
 const effR = s => Math.max(s.r||0, s.r2||0);
 const sScore = s => score(effW(s), effR(s));
+/* one-side-at-a-time sets (L | P) carry r2 and keep their own records, apart from both-sides sets */
+const modeOk = (s, uni) => uni == null || (s.r2 != null) === !!uni;
 
 /* ---- shared exercise library: everyone sees everyone's custom exercises, duplicates point to one name ---- */
 const exKey = t => String(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
@@ -5688,10 +5690,10 @@ function exerciseHistory(p, ex){
   return out;
 }
 /* the set behind the record, and the smallest sets that would beat it */
-function bestSetOf(p, ex, extra = []){
+function bestSetOf(p, ex, extra = [], uni){
   let bs = null, b = 0;
-  for (const w of p?.workouts || []) for (const x of w.sets||[]) if (x.ex === ex && !x.wu && sScore(x) > b){ b = sScore(x); bs = x; }
-  for (const x of extra) if (!x.wu && sScore(x) > b){ b = sScore(x); bs = x; }
+  for (const w of p?.workouts || []) for (const x of w.sets||[]) if (x.ex === ex && !x.wu && modeOk(x, uni) && sScore(x) > b){ b = sScore(x); bs = x; }
+  for (const x of extra) if (!x.wu && modeOk(x, uni) && sScore(x) > b){ b = sScore(x); bs = x; }
   return bs;
 }
 function prTargets(bs){
@@ -5701,9 +5703,9 @@ function prTargets(bs){
   const step = W >= 20 ? 2.5 : W >= 6 ? 1 : .5, W2 = Math.floor(W/step + 1e-9)*step + step;
   return {W, R, r1:need(W), W2, r2:need(W2)};
 }
-function bestScore(p, ex){
+function bestScore(p, ex, uni){
   let b = 0;
-  for (const w of p?.workouts || []) for (const s of w.sets||[]) if (s.ex === ex && !s.wu) b = Math.max(b, sScore(s));
+  for (const w of p?.workouts || []) for (const s of w.sets||[]) if (s.ex === ex && !s.wu && modeOk(s, uni)) b = Math.max(b, sScore(s));
   return b;
 }
 
@@ -5880,7 +5882,8 @@ function plateaus(p){
   return out.slice(0,3);
 }
 function suggestion(p, ex, mood){
-  const h = exerciseHistory(p, ex);
+  const um = UNI.has(ex) ? uniOn(ex) : null;
+  const h = exerciseHistory(p, ex).map(x => ({...x, sets:x.sets.filter(s => modeOk(s, um))})).filter(x => x.sets.length);
   if (!h.length) return null;
   const last = h[h.length-1];
   const top = last.sets.reduce((a,s) => sScore(s) > sScore(a) ? s : a);
@@ -7343,8 +7346,11 @@ function guideSheet(sh){
 }
 
 /* ===== Co je nového: version + short release notes ===== */
-const APP_VER = 106;
+const APP_VER = 107;
 const NEWS = [
+  {v:107, d:"12. 12.", t:"Osobáky zvlášť pro jednu stranu", items:[
+    ["Každá zvlášť má vlastní osobák", "U cviků s přepínačem Obě strany / Každá zvlášť se rekord počítá pro každý režim zvlášť. Zakopávání 20 kg na jednu nohu se už nesrovnává se 40 kg oběma."],
+    ["Návrh váhy podle režimu", "Po přepnutí režimu se doplní váha a opakování z minula pro ten režim."]]},
   {v:106, d:"9. 12.", t:"Doma a ve fitku zvlášť", items:[
     ["Doma je doma", "Při tréninku Doma uvidíš jen cviky, které jdou udělat doma. Ve Fitku zase jen cviky do posilovny. Ty druhé najdeš dole pod Cviky z fitka nebo Cviky na doma."],
     ["29 nových domácích cviků", "Hlavně kliky (na kolenou, výbušné, lukostřelecké, na jedné ruce, ve stojce…), k tomu výpady chůzí, výstupy na židli, nordický zákop, sedy-lehy, nůžky a další."],
@@ -11485,7 +11491,8 @@ function exSheet(ex){
   const part = s.active || s.parts[0];
   const sg = suggestion(p, ex, s.mood);
   const sets = s.sets.map((x,i) => ({...x, i})).filter(x => x.ex === ex);
-  const best = Math.max(bestScore(p, ex), ...sets.filter(x => !x.wu).map(sScore));
+  const um = UNI.has(ex) && !TIMED.has(ex) ? uniOn(ex) : null;
+  const best = Math.max(bestScore(p, ex, um), ...sets.filter(x => !x.wu && modeOk(x, um)).map(sScore));
   const timed = TIMED.has(ex), bw = isBW(ex), ph = PAIR.has(ex) && !timed, uni = !timed && uniOn(ex);
   const w = Math.max(0, parseFloat(String(S.lw).replace(",", ".")) || 0), r = Math.max(1, parseInt(S.lr) || 1), r2 = Math.max(1, parseInt(S.lr2) || 1);
   const drop = S.dropFor != null ? s.sets[S.dropFor] : null;
@@ -11523,7 +11530,7 @@ function exSheet(ex){
       <button class="toggle wu" data-act="wu" aria-pressed="${S.lwu}"><span>Rozcvička</span><span class="sw"></span></button>
       <button class="toggle" data-act="fail" aria-pressed="${S.lf}"><span>Selhání <span style="color:var(--muted)">+2</span></span><span class="sw"></span></button>
     </div>`}
-    ${best && !drop ? (() => { const bs = kgBest ? bestSetOf(p, ex, sets) : null, t = bs ? prTargets(bs) : null, u = ph || uni ? " kg/ruka" : " kg";
+    ${best && !drop ? (() => { const bs = kgBest ? bestSetOf(p, ex, sets, um) : null, t = bs ? prTargets(bs) : null, u = ph ? " kg/ruka" : uni ? " kg/stranu" : " kg";
       return t ? `<div class="info num prline">Osobák <b>${fmt(t.W,1)}${u} × ${t.R}</b> · nový padne při <b>${fmt(t.W,1)} × ${t.r1}</b> nebo <b>${fmt(t.W2,1)} × ${t.r2}</b></div>`
         : `<div class="info num prline">Osobák k překonání: <b>${timed ? secTxt(Math.round(best)) : fmt(best) + " opak."}</b></div>`; })() : ""}
     ${sets.length ? `<div class="setlist">${sets.map((x,n) => { const xi = x.wu ? null : intensityOf(Math.max(best, sScore(x)), effW(x), effR(x)); return `<div class="setrow ${x.pr ? "prrow" : ""}"><span class="i hex num" style="background:${x.wu ? "#2c2629" : xi ? xi.c : "#d6772e"};color:${x.wu ? "#cdbb9a" : xi ? xi.ink : "#140f0d"}">${x.wu ? "R" : nWork(n)}</span><span class="w num">${setTxtS(x)}</span>${x.pr?`<span class="prseal">PR</span>`:""}${x.f?`<span class="tag fail">selhání</span>`:""}${x.wu?`<span class="tag wu">rozcvička</span>`:""}<span class="xp num">+${x.xp - (x.drops?.length ? 3 : 0)}</span><button class="del" data-act="delset" data-id="${x.i}" aria-label="Smazat sérii">×</button></div>
@@ -11840,14 +11847,20 @@ function startSession(parts, queue){
   S.session.active = S.session.parts[0]; persistSession(); keepAwake(true); render(); window.scrollTo(0,0);
   if (!S.demo && !S.readOnly){ writePlayer({live:{t:S.session.start, parts:S.session.parts}}); pushq({type:"train", parts:S.session.parts.map(x => PNAME[x] || x)}); }
 }
+/* weight and reps from this session or the suggestion, in the chosen mode (both sides / one side) */
+function exPrefill(ex){
+  const s = S.session, sg = suggestion(me(), ex, s.mood), ph = PAIR.has(ex);
+  const um = UNI.has(ex) && !TIMED.has(ex) ? uniOn(ex) : null;
+  const lastHere = [...s.sets].reverse().find(x => x.ex === ex && !x.wu && modeOk(x, um));
+  const src = lastHere || (sg ? {...sg.last, w:sg.w, r:sg.r, r2:sg.last.r2 != null ? sg.r : null} : null);
+  if (!src) return false;
+  S.lw = ph && !src.ph && !lastHere ? round25(src.w/2) : src.w; S.lr = src.r; S.lr2 = src.r2 ?? src.r;
+  return true;
+}
 function openEx(ex, part){
   const s = S.session;
   if (part && PNAME[part]){ if (!s.parts.includes(part)) s.parts = PARTS.map(x => x.id).filter(x => s.parts.includes(x) || x === part); s.active = part; persistSession(); }
-  const sg = suggestion(me(), ex, s.mood), ph = PAIR.has(ex);
-  const lastHere = [...s.sets].reverse().find(x => x.ex === ex && !x.wu);
-  const src = lastHere || (sg ? {...sg.last, w:sg.w, r:sg.r, r2:sg.last.r2 != null ? sg.r : null} : null);
-  if (src){ S.lw = ph && !src.ph && !lastHere ? round25(src.w/2) : src.w; S.lr = src.r; S.lr2 = src.r2 ?? src.r; }
-  else { S.lw = isBW(ex) || TIMED.has(ex) ? 0 : BARBELL.has(ex) ? 40 : ph ? 10 : 15; S.lr = TIMED.has(ex) ? 30 : isBW(ex) ? 12 : 10; S.lr2 = S.lr; }
+  if (!exPrefill(ex)){ const ph = PAIR.has(ex); S.lw = isBW(ex) || TIMED.has(ex) ? 0 : BARBELL.has(ex) ? 40 : ph ? 10 : 15; S.lr = TIMED.has(ex) ? 30 : isBW(ex) ? 12 : 10; S.lr2 = S.lr; }
   S.sw = null; S.lplus = false; S.dropFor = null;
   S.lf = false; S.lwu = false;
   S.sheet = {type:"ex", ex}; render();
@@ -11869,7 +11882,8 @@ function logSet(){
     S.dropFor = null; render(); return;
   }
   const wu = S.lwu;
-  const prior = bestScore(p, ex), sess = Math.max(0, ...s.sets.filter(x => x.ex === ex && !x.wu).map(sScore));
+  const um = UNI.has(ex) && !timed ? uni : null;
+  const prior = bestScore(p, ex, um), sess = Math.max(0, ...s.sets.filter(x => x.ex === ex && !x.wu && modeOk(x, um)).map(sScore));
   const sc = score(w, Math.max(r, r2||0)), best = Math.max(prior, sess);
   const pr = !wu && prior > 0 && sc > best + 0.01;
   const it = best ? intensityOf(best, w, Math.max(r, r2||0)) : null;
@@ -11939,7 +11953,9 @@ document.addEventListener("click", async e => {
     case "addpart-go": S.session.parts = PARTS.map(x=>x.id).filter(x => S.session.parts.includes(x) || x === id); S.session.active = id; S.session.addingPart = false; persistSession(); render(); break;
     case "openex": openEx(id, t.dataset.part); break;
     case "eqf": S.eqf = id || null; render(); break;
-    case "umode": { const m = {...(lsGet("iq.uni")||{})}; if (id === "1") m[S.sheet.ex] = 1; else delete m[S.sheet.ex]; lsSet("iq.uni", m); if (id === "1") S.lr2 = S.lr; render(); break; }
+    case "umode": { const ex = S.sheet.ex, was = uniOn(ex), m = {...(lsGet("iq.uni")||{})}; if (id === "1") m[ex] = 1; else delete m[ex]; lsSet("iq.uni", m);
+      if (was !== uniOn(ex) && !exPrefill(ex)){ const w = parseFloat(String(S.lw).replace(",", ".")) || 0; if (w > 0 && !PAIR.has(ex)) S.lw = round25(id === "1" ? w/2 : w*2); }
+      if (id === "1") S.lr2 = S.lr; render(); break; }
     case "r2-": S.lr2 = Math.max(1, (parseInt(S.lr2)||1) - 1); render(); break;
     case "r2+": S.lr2 = (parseInt(S.lr2)||0) + 1; render(); break;
     case "lplus": S.lplus = true; render(); break;
